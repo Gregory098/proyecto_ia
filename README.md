@@ -144,8 +144,30 @@ python scripts/comparar_modelos.py MODELO_A MODELO_B 5
 
 ## Próximos pasos
 
-Cliente modular con reintentos y registro de costo, recuperación de normativa (RAG),
-API con FastAPI y contenedor Docker.
+## Cliente modular con reintentos (Unidad 2.1)
+
+`src/cliente.py` expone `consultar_modelo(pregunta, system_instruction="")`. Por dentro:
+
+- Clasifica errores: credencial inválida (401/403, o 400 con `API_KEY_INVALID`) → `ValueError`, sin reintento;
+  429, 5xx y fallos de red → `TimeoutError`, con reintento.
+- Reintenta con backoff exponencial (2 s, 4 s, 8 s), techo de 30 s y jitter del 10 %.
+  Al agotar los intentos lanza `RuntimeError` con un mensaje claro.
+- Registra tokens y costo estimado por operación y el acumulado de la sesión.
+
+Pruebas (sin red ni costo): `python -m pytest -q`
+Demo del reintento simulado: `python src/demo_reintento_mock.py`
+Ensayo real de rate limit: `python src/ensayo_rate_limit.py 10`
+
+### Registro del ensayo de rate limit
+
+- Fecha: 2026-11-25
+- Peticiones enviadas: 10 (secuenciales)
+- Petición donde apareció el primer 429: no apareció
+- Esperas observadas: ninguna (0 reintentos activados)
+- Costo total del ensayo: $0.00058 (estimado con precio referencial de $0.002 por 1000 tokens, no el precio real del modelo)
+- Resultado: las 10 peticiones terminaron con éxito al primer intento; el límite del proveedor es mayor que este ritmo
+- Nota: el reintento se verificó además con la demo simulada y con pruebas unitarias que fuerzan 429, 500 y 503.
+- Hallazgo: con una clave falsa, Gemini responde HTTP 400 (no 401); el cliente lo reconoce y lanza `ValueError`.
 
 ## Derechos
 
