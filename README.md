@@ -169,6 +169,13 @@ Ensayo real de rate limit: `python src/ensayo_rate_limit.py 10`
 - Nota: el reintento se verificó además con la demo simulada y con pruebas unitarias que fuerzan 429, 500 y 503.
 - Hallazgo: con una clave falsa, Gemini responde HTTP 400 (no 401); el cliente lo reconoce y lanza `ValueError`.
 
+## Orquestación con LangChain (Unidad 2.3)
+
+- `src/modelo_langchain.py`: crea el modelo desde `.env` (GEMINI_API_KEY, GEMINI_MODEL).
+- `src/cadena_tres_pasos.py` (Bloque 18): relato -> hechos -> materia -> ficha.
+- `src/enrutamiento.py` (Bloques 19-20): clasifica, bifurca (pregunta/queja/sugerencia + ruta por defecto), `with_fallbacks` por ruta y `try/except` + logging general.
+- Pruebas sin red (mocks): `pytest` -> `tests/test_cadena_tres_pasos.py`, `tests/test_orquestacion.py`.
+
 ## Derechos
 
 Entrega académica. Todos los derechos reservados (ver `NOTICE.md`).
