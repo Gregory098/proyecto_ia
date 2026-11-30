@@ -1,0 +1,162 @@
+[
+  {
+    "consulta": "¿Qué es Python?",
+    "referencia": "Python es un lenguaje de programación interpretado.",
+    "respuesta": "Python es un lenguaje de programación de alto nivel, interpretado y de propósito general, conocido por su sintaxis clara y legible.",
+    "precision": 0.3333333333333333,
+    "cobertura": 1.0,
+    "f1": 0.5
+  },
+  {
+    "consulta": "¿Cuándo se creó Python?",
+    "referencia": "Python fue creado en 1991.",
+    "respuesta": "Python fue creado en diciembre de 1989 por Guido van Rossum.",
+    "precision": 0.36363636363636365,
+    "cobertura": 0.8,
+    "f1": 0.5000000000000001
+  },
+  {
+    "consulta": "¿Quién creó Python?",
+    "referencia": "Python fue creado por Guido van Rossum.",
+    "respuesta": "Python fue creado por Guido van Rossum.",
+    "precision": 1.0,
+    "cobertura": 1.0,
+    "f1": 1.0
+  },
+  {
+    "consulta": "¿Qué es una lista en Python?",
+    "referencia": "Una lista es una colección ordenada y modificable.",
+    "respuesta": "Una lista en Python es una estructura de datos ordenada y modificable que permite almacenar una colección de elementos de cualquier tipo.",
+    "precision": 0.36363636363636365,
+    "cobertura": 1.0,
+    "f1": 0.5333333333333333
+  },
+  {
+    "consulta": "¿Las tuplas en Python se pueden modificar?",
+    "referencia": "No, las tuplas son inmutables y no se pueden modificar.",
+    "respuesta": "No, las tuplas en Python son inmutables y no se pueden modificar después de ser creadas.",
+    "precision": 0.625,
+    "cobertura": 1.0,
+    "f1": 0.7692307692307693
+  },
+  {
+    "consulta": "¿Cuál es la capital de Chile?",
+    "referencia": "La capital de Chile es Santiago.",
+    "respuesta": "La capital de Chile es Santiago.",
+    "precision": 1.0,
+    "cobertura": 1.0,
+    "f1": 1.0
+  },
+  {
+    "consulta": "¿A qué temperatura hierve el agua al nivel del mar?",
+    "referencia": "El agua hierve a 100 grados Celsius al nivel del mar.",
+    "respuesta": "El agua hierve a 100 °C al nivel del mar.",
+    "precision": 0.9,
+    "cobertura": 0.8181818181818182,
+    "f1": 0.8571428571428572
+  },
+  {
+    "consulta": "¿Cuántos bits tiene un byte?",
+    "referencia": "Un byte tiene 8 bits.",
+    "respuesta": "Un byte tiene ocho bits.",
+    "precision": 0.8,
+    "cobertura": 0.8,
+    "f1": 0.8000000000000002
+  },
+  {
+    "consulta": "¿Qué significa la sigla JSON?",
+    "referencia": "JSON significa JavaScript Object Notation.",
+    "respuesta": "JSON significa Notación de Objetos de JavaScript.",
+    "precision": 0.42857142857142855,
+    "cobertura": 0.6,
+    "f1": 0.5
+  },
+  {
+    "consulta": "¿Qué significa el código HTTP 404?",
+    "referencia": "El código 404 significa que el recurso no fue encontrado.",
+    "respuesta": "El código HTTP 404 significa que el servidor no ha podido encontrar la página web o el recurso solicitado.",
+    "precision": 0.42105263157894735,
+    "cobertura": 0.8,
+    "f1": 0.5517241379310345
+  },
+  {
+    "consulta": "¿Quién creó Git?",
+    "referencia": "Git fue creado por Linus Torvalds en 2005.",
+    "respuesta": "Git fue creado por Linus Torvalds en 2005.",
+    "precision": 1.0,
+    "cobertura": 1.0,
+    "f1": 1.0
+  },
+  {
+    "consulta": "¿Qué es una API?",
+    "referencia": "Una API es una interfaz que permite que dos programas se comuniquen entre sí.",
+    "respuesta": "Una API es un conjunto de reglas que permite que diferentes aplicaciones de software se comuniquen entre sí.",
+    "precision": 0.5555555555555556,
+    "cobertura": 0.7142857142857143,
+    "f1": 0.6250000000000001
+  },
+  {
+    "consulta": "¿Para qué sirve el archivo .gitignore?",
+    "referencia": "El archivo .gitignore indica qué archivos debe ignorar Git.",
+    "respuesta": "Sirve para indicarle a Git qué archivos o carpetas debe ignorar y no rastrear en el control de versiones.",
+    "precision": 0.3157894736842105,
+    "cobertura": 0.6666666666666666,
+    "f1": 0.42857142857142855
+  },
+  {
+    "consulta": "¿Un diccionario de Python permite claves duplicadas?",
+    "referencia": "No, un diccionario no permite claves duplicadas.",
+    "respuesta": "No, un diccionario de Python no permite claves duplicadas, ya que cada clave debe ser única y la última asignada sobrescribe a las anteriores.",
+    "precision": 0.2916666666666667,
+    "cobertura": 1.0,
+    "f1": 0.45161290322580644
+  },
+  {
+    "consulta": "¿Cuántos días tiene un año bisiesto?",
+    "referencia": "Un año bisiesto tiene 366 días.",
+    "respuesta": "Un año bisiesto tiene 366 días.",
+    "precision": 1.0,
+    "cobertura": 1.0,
+    "f1": 1.0
+  },
+  {
+    "consulta": "¿Cuál es el planeta más grande del sistema solar?",
+    "referencia": "Júpiter es el planeta más grande del sistema solar.",
+    "respuesta": "El planeta más grande del sistema solar es Júpiter.",
+    "precision": 1.0,
+    "cobertura": 1.0,
+    "f1": 1.0
+  },
+  {
+    "consulta": "¿Qué hace la función len en Python?",
+    "referencia": "La función len devuelve la cantidad de elementos de un objeto.",
+    "respuesta": "La función `len` en Python devuelve el número de elementos que contiene un objeto, como una cadena, una lista o un diccionario.",
+    "precision": 0.36363636363636365,
+    "cobertura": 0.7272727272727273,
+    "f1": 0.4848484848484849
+  },
+  {
+    "consulta": "¿Qué es un entorno virtual en Python?",
+    "referencia": "Un entorno virtual es un espacio aislado que mantiene las dependencias de cada proyecto por separado.",
+    "respuesta": "Un entorno virtual en Python es un espacio aislado que permite instalar dependencias y paquetes específicos para un proyecto sin afectar al sistema global.",
+    "precision": 0.4166666666666667,
+    "cobertura": 0.625,
+    "f1": 0.5
+  },
+  {
+    "consulta": "¿Qué significa HTTP?",
+    "referencia": "HTTP significa Hypertext Transfer Protocol.",
+    "respuesta": "HTTP significa Protocolo de Transferencia de Hipertexto, el conjunto de reglas que permite la transmisión de información en la web.",
+    "precision": 0.1,
+    "cobertura": 0.4,
+    "f1": 0.16000000000000003
+  },
+  {
+    "consulta": "¿Cuántos lados tiene un hexágono?",
+    "referencia": "Un hexágono tiene seis lados.",
+    "respuesta": "Un hexágono tiene seis lados.",
+    "precision": 1.0,
+    "cobertura": 1.0,
+    "f1": 1.0
+  }
+]
