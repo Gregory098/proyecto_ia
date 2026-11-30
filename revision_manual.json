@@ -1,0 +1,82 @@
+[
+  {
+    "consulta": "¿Qué significa HTTP?",
+    "f1": 0.16,
+    "correccion_factual": "si",
+    "completitud": "si",
+    "contradiccion": "no",
+    "nota": "Traducción correcta al español Hypertext Transfer Protocol; el F1 bajo viene de que las palabras no coinciden"
+  },
+  {
+    "consulta": "¿Para qué sirve el archivo .gitignore?",
+    "f1": 0.43,
+    "correccion_factual": "si",
+    "completitud": "si",
+    "contradiccion": "no",
+    "nota": "Dice lo mismo que la referencia con otras palabras y agrega que no rastrea; correcta, el F1 bajo es por palabras de más"
+  },
+  {
+    "consulta": "¿Un diccionario de Python permite claves duplicadas?",
+    "f1": 0.45,
+    "correccion_factual": "si",
+    "completitud": "si",
+    "contradiccion": "no",
+    "nota": "Responde que no y justifica correctamente; el F1 bajo es por la explicación adicional"
+  },
+  {
+    "consulta": "¿Qué hace la función len en Python?",
+    "f1": 0.48,
+    "correccion_factual": "si",
+    "completitud": "si",
+    "contradiccion": "no",
+    "nota": "Correcta; agrega ejemplos (cadena, lista, diccionario) que bajan la precisión"
+  },
+  {
+    "consulta": "¿Qué es Python?",
+    "f1": 0.5,
+    "correccion_factual": "si",
+    "completitud": "si",
+    "contradiccion": "no",
+    "nota": "Incluye la referencia (interpretado) y agrega alto nivel y propósito general, ambos correctos"
+  },
+  {
+    "consulta": "¿Cuál es la capital de Chile?",
+    "f1": 1.0,
+    "correccion_factual": "si",
+    "completitud": "si",
+    "contradiccion": "no",
+    "nota": "Coincide exactamente con la referencia"
+  },
+  {
+    "consulta": "¿Quién creó Git?",
+    "f1": 1.0,
+    "correccion_factual": "si",
+    "completitud": "si",
+    "contradiccion": "no",
+    "nota": "Coincide exactamente con la referencia"
+  },
+  {
+    "consulta": "¿Cuántos días tiene un año bisiesto?",
+    "f1": 1.0,
+    "correccion_factual": "si",
+    "completitud": "si",
+    "contradiccion": "no",
+    "nota": "Coincide exactamente con la referencia"
+  },
+  {
+    "consulta": "¿Cuál es el planeta más grande del sistema solar?",
+    "f1": 1.0,
+    "correccion_factual": "si",
+    "completitud": "si",
+    "contradiccion": "no",
+    "nota": "Mismo contenido con el orden de la frase cambiado; F1 1.00 aunque el orden es distinto."
+  },
+  {
+    "consulta": "¿Cuántos lados tiene un hexágono?",
+    "f1": 1.0,
+    "correccion_factual": "si",
+    "completitud": "si",
+    "contradiccion": "no",
+    "nota": "Coincide exactamente con la referencia"
+  }
+]
