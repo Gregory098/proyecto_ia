@@ -176,6 +176,15 @@ Ensayo real de rate limit: `python src/ensayo_rate_limit.py 10`
 - `src/enrutamiento.py` (Bloques 19-20): clasifica, bifurca (pregunta/queja/sugerencia + ruta por defecto), `with_fallbacks` por ruta y `try/except` + logging general.
 - Pruebas sin red (mocks): `pytest` -> `tests/test_cadena_tres_pasos.py`, `tests/test_orquestacion.py`.
 
+## Agentes, herramientas y memoria (Unidad 2.4)
+
+- `src/herramientas_agente.py` (Bloques 21-22): herramientas de riesgo bajo (`buscar_procedimiento`, `calcular_indemnizacion` con `args_schema`).
+- `src/agente_con_herramientas.py`: agente `create_tool_calling_agent` + `AgentExecutor`, memoria por `session_id` y `consultar_agente` (invoca, registra traza, nunca deja sin respuesta).
+- `src/supervision.py` (Bloque 23): `derivar_a_abogado` (riesgo alto) con aprobación humana con límite de tiempo y registro de decisiones.
+- `src/trazas.py`: `registrar_traza` y `marcar_repeticiones_sospechosas`.
+- `docs/limites_autonomia_agente.md`: límites de autonomía del agente (entrega Core del Bloque 23).
+- Pruebas sin red con un modelo falso: `pytest`.
+
 ## Derechos
 
 Entrega académica. Todos los derechos reservados (ver `NOTICE.md`).
