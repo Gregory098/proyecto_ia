@@ -1,0 +1,17 @@
+Fecha: 2026-12-01
+Configuracion: k=1, chunk_size=350, chunk_overlap=50
+
+1.00 1.00 ¿qué ocurre si la API responde con error de límite de peticiones?  -> ['doc01']
+1.00 1.00 ¿qué pasa si la clave de API es inválida?  -> ['doc02']
+1.00 1.00 ¿cómo se calcula cuánto cuesta cada llamada?  -> ['doc03']
+1.00 1.00 ¿qué métricas se usan para comparar textos?  -> ['doc04']
+1.00 1.00 ¿cuáles son los pasos que sigue el relato de un cliente en la cadena?  -> ['doc05']
+1.00 1.00 ¿cómo se decide a qué ruta va un mensaje de soporte?  -> ['doc06']
+1.00 1.00 ¿qué hace el sistema si falla el modelo en una ruta?  -> ['doc07']
+1.00 1.00 ¿qué herramientas tiene el agente?  -> ['doc08']
+1.00 1.00 ¿quién debe autorizar que se derive un caso a un abogado?  -> ['doc09']
+1.00 1.00 ¿dónde queda guardado el historial de decisiones del agente?  -> ['doc10']
+1.00 1.00 ¿las pruebas automáticas necesitan conexión a internet?  -> ['doc11']
+0.00 n/a ¿cómo se despliega la aplicación con Docker?  -> ['doc11']
+
+promedio -> precision: 0.917 recall: 1.000
