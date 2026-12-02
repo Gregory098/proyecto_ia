@@ -2,6 +2,7 @@
 
 Etapas: embed_y_busqueda (red + local), generacion (red; casi siempre la más lenta).
 Cada consulta agrega una línea JSON a registros_latencia_costo.jsonl (formato JSON Lines).
+Gate 2: el registro ya NO guarda el texto de la pregunta, solo su longitud y huella (gobernanza).
 
 Uso real:  python src/registro_rag.py            (3 preguntas con k=3 y 1 con k=6)
 """
@@ -12,6 +13,7 @@ from datetime import datetime, timezone
 
 from agente_con_herramientas import texto_de
 from indexar_corpus import cargar_vectorstore
+from logging_rag import huella
 from modelo_langchain import crear_modelo
 from rag_comun import PERSIST_DIR, PROMPT_TEMPLATE, extraer_citas, formatear_contexto
 
@@ -41,7 +43,8 @@ def registrar_consulta(pregunta, vectorstore=None, chat_model=None, k=3, persist
     texto = texto_de(respuesta.content)
     return {
         "timestamp": datetime.now(timezone.utc).isoformat(),
-        "pregunta": pregunta,
+        "pregunta_len": len(pregunta),
+        "pregunta_huella": huella(pregunta),
         "k": k,
         "tiempos_ms": {etapa: round(s * 1000, 2) for etapa, s in tiempos.items()},
         "tiempo_total_ms": round(sum(tiempos.values()) * 1000, 2),

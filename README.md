@@ -234,6 +234,68 @@ lo que se busca es una salida con estructura consistente (JSON con `categoria` y
   el resultado queda en `matriz_riesgos.md`.
 - Pruebas sin red: `tests/test_u27.py`.
 
+## Gate 2: servicio RAG modular de punta a punta (Unidad 2.8)
+
+Un solo punto de entrada, `src/servicio_rag.py`, une todo el Módulo 2: índice persistido (U2.5), recuperación con
+citas, filtro de inyección y logs con `trace_id` (U2.7), medición de tiempos y tokens (U2.5/U2.7), y el punto de
+supervisión humana (U2.7).
+
+### Instalar y correr desde cero
+
+```bash
+git clone https://github.com/Gregory098/proyecto_ia.git
+cd proyecto_ia
+python3 -m venv venv
+source venv/bin/activate
+pip install -r requirements.txt
+cp .env.example .env            # y escribe tu GEMINI_API_KEY dentro de .env
+python src/indexar_corpus.py    # crea el índice persistido en vectorstore/ (una sola vez)
+python src/servicio_rag.py "¿qué pasa si la clave de API es inválida?"
+```
+
+La respuesta incluye un pie `Fuentes:` con el archivo de donde salió cada afirmación. Si el modelo no cita nada,
+la consulta queda marcada para revisión humana; si todo el contexto recuperado es sospechoso, el servicio responde
+que no tiene información verificada y ni siquiera llama al modelo. Si la API falla, el servicio devuelve un error
+controlado (código de salida 1) en vez de un Traceback.
+
+Otros comandos:
+
+| Qué hace                                               | Comando                                         |
+| ------------------------------------------------------ | ----------------------------------------------- |
+| Agregar al índice solo los chunks nuevos o modificados | `python src/servicio_rag.py --actualizar`       |
+| Ensayo completo sin red (embeddings y modelo falsos)   | `python src/ensayo_gate2.py`                    |
+| Los 4 criterios no compensables                        | `python -m pytest test_gate2.py -v`             |
+| Toda la batería de pruebas (sin red)                   | `pytest -q`                                     |
+| Revisar el entorno antes de entregar                   | `python src/verificar_gate2.py`                 |
+| Buscar datos personales o texto crudo en los logs      | `python src/auditar_logs.py`                    |
+| Autoevaluación contra la rúbrica                       | `python src/rubrica_gate2.py`                   |
+| Punto de supervisión humana (tú decides por teclado)   | `python src/grafo_supervision.py --interactivo` |
+
+### Dónde está la evidencia de cada dimensión de la rúbrica
+
+| Dimensión                          | Archivos                                                                                                                              |
+| ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| Pipeline RAG funcional             | `src/servicio_rag.py`, `src/indexar_corpus.py`, `src/recuperacion.py`, `src/ensayo_gate2.py`                                          |
+| Recuperación y citación            | `src/evaluacion_recuperacion.py`, `resultados_evaluacion.txt`, pie `Fuentes:` del servicio                                            |
+| Costo, latencia y checklist        | `src/registro_rag.py`, `src/resumen_registros.py`, `registros_latencia_costo.jsonl`, `src/verificar_gate2.py`                         |
+| Personalización justificada        | `decision_personalizacion.md`, `src/decision.py`, `resultado_formato.json`                                                            |
+| Observabilidad y trazabilidad      | `src/logging_rag.py`, `logs_rag.jsonl`                                                                                                |
+| Seguridad, versionado y gobernanza | `src/logging_rag.py` (inyección), `src/registro_prompts.py`, `src/grafo_supervision.py`, `src/matriz_riesgos.py`, `matriz_riesgos.md` |
+
+### Los 4 criterios no compensables y cómo se comprueban
+
+1. **El pipeline corre sin excepciones:** `test_1` y el código de salida de `python src/servicio_rag.py` (`echo $?` debe dar 0).
+2. **Cada respuesta cita su fuente:** `test_2`; el pie `Fuentes:` lista cada archivo citado.
+3. **Sin contenido crudo en los logs:** `test_3` (con un correo de prueba) y `python src/auditar_logs.py` sobre los archivos reales. Los logs guardan solo longitudes, huellas y conteos.
+4. **Supervisión humana funcionando:** `test_4` pausa el grafo de LangGraph con `interrupt()` y lo retoma con `Command(resume=True)`; solo un `True` literal aprueba.
+
+### Límites conocidos
+
+- El filtro de inyección es una lista negra de patrones: un ataque redactado con otras palabras lo esquiva; por eso se combina con roles separados y contexto delimitado.
+- El corpus tiene 11 documentos propios: las métricas de recuperación son una muestra pequeña. La precisión@3 es baja por construcción (un solo documento relevante por pregunta).
+- La actualización incremental agrega y modifica chunks, pero no borra los documentos que desaparecen del corpus.
+- Las tarifas de costo son referenciales, no el cobro real del proveedor.
+
 ## Derechos
 
 Entrega académica. Todos los derechos reservados (ver `NOTICE.md`).

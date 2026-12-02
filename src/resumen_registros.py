@@ -27,7 +27,9 @@ def resumir(registros, tarifa_entrada=TARIFA_ENTRADA_X1000, tarifa_salida=TARIFA
         t = r.get("tokens") or {}
         entrada, salida = t.get("input_tokens"), t.get("output_tokens")
         costo = calcular_costo(entrada, salida, tarifa_entrada, tarifa_salida) if entrada is not None else None
-        filas.append({"k": r["k"], "pregunta": r["pregunta"], "input_tokens": entrada, "output_tokens": salida,
+        # registros nuevos traen pregunta_huella; los anteriores al Gate 2 traían el texto en "pregunta"
+        etiqueta = r.get("pregunta_huella") or "(registro antiguo)"
+        filas.append({"k": r["k"], "consulta": etiqueta, "input_tokens": entrada, "output_tokens": salida,
                       "embed_y_busqueda_ms": r["tiempos_ms"]["embed_y_busqueda"],
                       "generacion_ms": r["tiempos_ms"]["generacion"], "total_ms": r["tiempo_total_ms"],
                       "costo_estimado_usd": costo})
@@ -41,5 +43,5 @@ if __name__ == "__main__":
         costo = "n/d" if f["costo_estimado_usd"] is None else f"${f['costo_estimado_usd']:.6f}"
         print(f"k={f['k']} in={f['input_tokens']} out={f['output_tokens']} "
               f"embed+busq={f['embed_y_busqueda_ms']} ms gen={f['generacion_ms']} ms "
-              f"total={f['total_ms']} ms costo~{costo}  {f['pregunta'][:40]}")
+              f"total={f['total_ms']} ms costo~{costo}  consulta={f['consulta']}")
     print(f"(tarifas referenciales por 1000 tokens: entrada={ta}, salida={ts})")

@@ -44,13 +44,16 @@ RIESGOS = [
                     "en logs_rag.jsonl y una persona revisa la fuente antes de reindexar o responder.",
      "justificacion": "Hoy el corpus es propio (11 documentos controlados), pero el sistema esta pensado para "
                       "triage de relatos de clientes; un solo documento envenenado afecta a toda consulta que lo recupere."},
-    {"riesgo": "Datos personales de clientes en trazas_agente.jsonl, que guarda pregunta y respuesta completas",
-     "probabilidad": 3, "impacto": 5,
-     "mitigacion": "trazas_agente.jsonl en .gitignore (U2.4) y logs que guardan longitud y huella, no contenido "
-                   "(src/logging_rag.py, Bloque 31). PENDIENTE: trazas.py aun guarda el contenido completo.",
-     "supervision": "Nadie comparte ni sube una traza sin revision humana previa del archivo; el acceso al archivo "
-                    "lo aprueba la persona responsable del proyecto y se revisa git status antes de cada commit.",
-     "justificacion": "La mitigacion cubre el repositorio, no el contenido del archivo local: la exposicion sigue siendo posible."},
+    {"riesgo": "Datos personales de clientes que terminen escritos en los logs (trazas del agente, registros de consumo, logs del servicio)",
+     "probabilidad": 2, "impacto": 5,
+     "mitigacion": "Gate 2: trazas.py, registro_rag.py y logging_rag.py guardan solo longitud y huella, nunca el texto; "
+                   "test_gate2.py (test_3) y src/auditar_logs.py lo verifican (Bloque 31); trazas_agente.jsonl sigue en "
+                   ".gitignore (U2.4)",
+     "supervision": "Antes de compartir o subir cualquier log, una persona corre python src/auditar_logs.py y revisa "
+                    "git status; el acceso a los archivos de log lo aprueba la persona responsable del proyecto.",
+     "justificacion": "Antes del Gate 2, trazas.py guardaba la pregunta y la respuesta completas (probabilidad 3). Con el "
+                      "codigo corregido baja a 2, no a 1: pueden quedar archivos viejos escritos antes del cambio y el "
+                      "contenido que viaja al proveedor del modelo en cada consulta no lo controla este proyecto."},
     {"riesgo": "Respuesta con fundamento legal inventado o cita inexistente, presentada como si saliera del corpus",
      "probabilidad": 3, "impacto": 4,
      "mitigacion": "Prompt que obliga a citar y a admitir cuando el contexto no alcanza, y validacion de citas [N] "

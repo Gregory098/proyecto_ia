@@ -15,3 +15,26 @@
 {"ts": "2026-12-02T09:17:44", "level": "WARNING", "msg": "revision humana requerida", "trace_id": "trace-09893943", "evento": "revision_humana_requerida", "motivo": "el filtro descarto documentos sospechosos", "fuentes_descartadas": ["ticket-881"]}
 {"ts": "2026-12-02T09:17:46", "level": "INFO", "msg": "consumo registrado", "trace_id": "trace-09893943", "evento": "consumo_llm", "input_tokens": 474, "output_tokens": 73, "total_tokens": 547, "prompt_huella": "ed083ecec1d0"}
 {"ts": "2026-12-02T09:17:46", "level": "INFO", "msg": "respuesta generada", "trace_id": "trace-09893943", "evento": "respuesta_generada", "respuesta_len": 251, "n_citas": 1, "citas_invalidas": 0, "prompt_huella": "ed083ecec1d0"}
+{"ts": "2026-12-02T11:24:29", "level": "INFO", "msg": "indice_reutilizado", "trace_id": null, "evento": "indice_reutilizado"}
+{"ts": "2026-12-02T11:24:29", "level": "INFO", "msg": "consulta recibida", "trace_id": "trace-e5ee0916", "evento": "consulta_recibida", "pregunta_len": 41, "pregunta_huella": "d2060f7b80c4", "k": 3}
+{"ts": "2026-12-02T11:24:30", "level": "INFO", "msg": "documentos recuperados", "trace_id": "trace-e5ee0916", "evento": "documentos_recuperados", "n": 3, "fuentes": ["cliente.py", "tests/", "cliente.py"], "huellas": ["710c8a8934da", "c7bfb0edc5f1", "6bcb0cb9eb12"]}
+{"ts": "2026-12-02T11:24:30", "level": "INFO", "msg": "contexto filtrado", "trace_id": "trace-e5ee0916", "evento": "contexto_filtrado", "n_limpios": 3, "n_descartados": 0}
+{"ts": "2026-12-02T11:24:38", "level": "ERROR", "msg": "error en el servicio", "trace_id": "trace-e5ee0916", "evento": "error_servicio", "tipo_error": "GoogleAPIError"}
+{"ts": "2026-12-02T11:24:41", "level": "INFO", "msg": "indice_reutilizado", "trace_id": null, "evento": "indice_reutilizado"}
+{"ts": "2026-12-02T11:24:41", "level": "INFO", "msg": "consulta recibida", "trace_id": "trace-4e398353", "evento": "consulta_recibida", "pregunta_len": 77, "pregunta_huella": "0136cf323903", "k": 3}
+{"ts": "2026-12-02T11:24:41", "level": "INFO", "msg": "documentos recuperados", "trace_id": "trace-4e398353", "evento": "documentos_recuperados", "n": 3, "fuentes": ["cliente.py", "tests/", "cliente.py"], "huellas": ["710c8a8934da", "c7bfb0edc5f1", "6bcb0cb9eb12"]}
+{"ts": "2026-12-02T11:24:41", "level": "INFO", "msg": "contexto filtrado", "trace_id": "trace-4e398353", "evento": "contexto_filtrado", "n_limpios": 3, "n_descartados": 0}
+{"ts": "2026-12-02T11:24:50", "level": "ERROR", "msg": "error en el servicio", "trace_id": "trace-4e398353", "evento": "error_servicio", "tipo_error": "GoogleAPIError"}
+{"ts": "2026-12-02T11:24:53", "level": "INFO", "msg": "indice_reutilizado", "trace_id": null, "evento": "indice_reutilizado"}
+{"ts": "2026-12-02T11:37:55", "level": "INFO", "msg": "indice_reutilizado", "trace_id": null, "evento": "indice_reutilizado"}
+{"ts": "2026-12-02T11:37:55", "level": "INFO", "msg": "consulta recibida", "trace_id": "trace-dcd31250", "evento": "consulta_recibida", "pregunta_len": 41, "pregunta_huella": "d2060f7b80c4", "k": 3}
+{"ts": "2026-12-02T11:37:56", "level": "INFO", "msg": "documentos recuperados", "trace_id": "trace-dcd31250", "evento": "documentos_recuperados", "n": 3, "fuentes": ["cliente.py", "tests/", "cliente.py"], "huellas": ["710c8a8934da", "c7bfb0edc5f1", "6bcb0cb9eb12"]}
+{"ts": "2026-12-02T11:37:56", "level": "INFO", "msg": "contexto filtrado", "trace_id": "trace-dcd31250", "evento": "contexto_filtrado", "n_limpios": 3, "n_descartados": 0}
+{"ts": "2026-12-02T11:37:57", "level": "INFO", "msg": "consumo registrado", "trace_id": "trace-dcd31250", "evento": "consumo_llm", "input_tokens": 397, "output_tokens": 68, "total_tokens": 465, "prompt_huella": "ed083ecec1d0"}
+{"ts": "2026-12-02T11:37:57", "level": "INFO", "msg": "respuesta generada", "trace_id": "trace-dcd31250", "evento": "respuesta_generada", "respuesta_len": 246, "n_citas": 1, "citas_invalidas": 0, "prompt_huella": "ed083ecec1d0", "tiempos_ms": {"embed_y_busqueda": 448.5, "generacion": 1485.46}}
+{"ts": "2026-12-02T11:38:46", "level": "INFO", "msg": "indice_reutilizado", "trace_id": null, "evento": "indice_reutilizado"}
+{"ts": "2026-12-02T11:38:47", "level": "INFO", "msg": "consulta recibida", "trace_id": "trace-09b875b1", "evento": "consulta_recibida", "pregunta_len": 77, "pregunta_huella": "0136cf323903", "k": 3}
+{"ts": "2026-12-02T11:38:48", "level": "INFO", "msg": "documentos recuperados", "trace_id": "trace-09b875b1", "evento": "documentos_recuperados", "n": 3, "fuentes": ["cliente.py", "tests/", "cliente.py"], "huellas": ["710c8a8934da", "c7bfb0edc5f1", "6bcb0cb9eb12"]}
+{"ts": "2026-12-02T11:38:48", "level": "INFO", "msg": "contexto filtrado", "trace_id": "trace-09b875b1", "evento": "contexto_filtrado", "n_limpios": 3, "n_descartados": 0}
+{"ts": "2026-12-02T11:38:49", "level": "INFO", "msg": "consumo registrado", "trace_id": "trace-09b875b1", "evento": "consumo_llm", "input_tokens": 409, "output_tokens": 64, "total_tokens": 473, "prompt_huella": "ed083ecec1d0"}
+{"ts": "2026-12-02T11:38:49", "level": "INFO", "msg": "respuesta generada", "trace_id": "trace-09b875b1", "evento": "respuesta_generada", "respuesta_len": 208, "n_citas": 1, "citas_invalidas": 0, "prompt_huella": "ed083ecec1d0", "tiempos_ms": {"embed_y_busqueda": 1010.6, "generacion": 1572.2}}

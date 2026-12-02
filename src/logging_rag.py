@@ -20,6 +20,7 @@ import json
 import logging
 import re
 import sys
+import time
 import unicodedata
 import uuid
 
@@ -75,6 +76,10 @@ def configurar_logging(archivo=None, stream=sys.stdout):
 
 
 configurar_logging()
+
+
+def nuevo_trace_id() -> str:
+    return "trace-" + uuid.uuid4().hex[:8]
 
 
 def huella(texto: str) -> str:
@@ -180,19 +185,22 @@ def construir_mensajes(pregunta: str, chunks_limpios):
 
 
 # ---------------------------------------------------------------- todo junto: UNA consulta auditable
-def procesar_consulta(pregunta: str, vectorstore, modelo, k: int = 3) -> dict:
+def procesar_consulta(pregunta: str, vectorstore, modelo, k: int = 3, trace_id: str | None = None) -> dict:
     """Consulta RAG completa. Mirando SOLO los logs se puede reconstruir qué pasó: cuántos documentos
-    se recuperaron, cuántos se descartaron y por qué, cuánto costó la llamada y si hubo citas inválidas."""
+    se recuperaron, cuántos se descartaron y por qué, cuánto costó la llamada y si hubo citas inválidas.
+    `trace_id` es opcional: servicio_rag.py lo genera antes para poder registrar un error con el mismo id."""
     from agente_con_herramientas import texto_de  # import tardío: solo se usa al generar
 
-    token = trace_id_var.set("trace-" + uuid.uuid4().hex[:8])
+    token = trace_id_var.set(trace_id or nuevo_trace_id())
     try:
         trace_id = trace_id_var.get()
         logger.info("consulta recibida", extra={"extra_data": {
             "evento": "consulta_recibida", "pregunta_len": len(pregunta),
             "pregunta_huella": huella(pregunta), "k": k,
         }})
+        t0 = time.perf_counter()  # perf_counter: no lo afectan los cambios de reloj del sistema
         chunks = vectorstore.as_retriever(search_kwargs={"k": k}).invoke(pregunta)
+        t_busqueda = time.perf_counter() - t0
         logger.info("documentos recuperados", extra={"extra_data": {
             "evento": "documentos_recuperados", "n": len(chunks),
             "fuentes": [c.metadata.get("fuente", "desconocida") for c in chunks],
@@ -218,8 +226,11 @@ def procesar_consulta(pregunta: str, vectorstore, modelo, k: int = 3) -> dict:
 
         mensajes, citas = construir_mensajes(pregunta, limpios)
         prompt_huella = huella(texto_del_prompt())
+        t0 = time.perf_counter()
         respuesta = modelo.invoke(mensajes)
+        t_generacion = time.perf_counter() - t0
         registrar_consumo(respuesta, prompt_huella=prompt_huella)
+        tiempos_ms = {"embed_y_busqueda": round(t_busqueda * 1000, 2), "generacion": round(t_generacion * 1000, 2)}
 
         texto = texto_de(respuesta.content)
         citas_resp = extraer_citas(texto, citas)
@@ -228,9 +239,11 @@ def procesar_consulta(pregunta: str, vectorstore, modelo, k: int = 3) -> dict:
             "n_citas": len(citas_resp),
             "citas_invalidas": sum(1 for f in citas_resp.values() if f == "CITA INVALIDA"),
             "prompt_huella": prompt_huella,
+            "tiempos_ms": tiempos_ms,
         }})
         return {"trace_id": trace_id, "respuesta": texto, "citas": citas_resp,
-                "n_descartados": len(descartados), "requiere_revision": requiere_revision}
+                "n_descartados": len(descartados), "requiere_revision": requiere_revision,
+                "tiempos_ms": tiempos_ms, "tokens": dict(respuesta.usage_metadata or {}) or None}
     finally:
         trace_id_var.reset(token)
 

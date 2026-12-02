@@ -173,7 +173,10 @@ def test_registrar_traza_guarda_accion_y_respuesta(tmp_path):
     linea = json.loads(archivo.read_text(encoding="utf-8").splitlines()[0])
     assert linea["session_id"] == "s9"
     assert linea["acciones"][0]["herramienta"] == "buscar_procedimiento"
-    assert linea["respuesta_final"] == "ok"
+    # Gate 2: la traza guarda longitud y huella, NUNCA el texto (ni la pregunta ni la respuesta)
+    assert linea["entrada_len"] == len("plazo") and linea["respuesta_final_len"] == len("ok")
+    assert "entrada" not in linea and "respuesta_final" not in linea
+    assert "argumentos" not in linea["acciones"][0] and "observacion" not in linea["acciones"][0]
 
 
 def test_registrar_traza_sin_intermediate_steps_no_falla(tmp_path):

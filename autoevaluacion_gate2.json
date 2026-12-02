@@ -1,0 +1,19 @@
+{
+  "_nota": "BORRADOR escrito por Claude a partir de la evidencia real del proyecto. Es TU estimacion: ajusta cada numero con tu propio criterio y tu propia lectura de la rubrica antes de entregar.",
+  "puntajes": {
+    "pipeline_funcional": 90,
+    "recuperacion_citacion": 80,
+    "costo_latencia": 80,
+    "personalizacion": 85,
+    "observabilidad": 90,
+    "seguridad_gobernanza": 85
+  },
+  "justificacion": {
+    "pipeline_funcional": "indexa, recupera y responde con modelo real (servicio_rag.py); indice persistido e incremental; errores controlados. Falta: corpus de solo 11 documentos.",
+    "recuperacion_citacion": "recall 1.0 y toda respuesta cita su fuente; la precision@3 es baja (0.319) por construccion (1 documento relevante por pregunta), y el corpus es pequeno.",
+    "costo_latencia": "tokens y tiempos por etapa medidos con modelo real; la latencia sale de 4 muestras (no concluyente) y la tarifa es referencial, no el cobro real.",
+    "personalizacion": "decision RAG/PEFT/fine-tuning apoyada en una medicion propia (5 de 20 respuestas con formato invalido); el metodo de puntaje tiene limites que se declararon.",
+    "observabilidad": "logs JSON con trace_id aislado por consulta, tokens reales, tiempos y huella del prompt; sin texto crudo.",
+    "seguridad_gobernanza": "tres capas contra inyeccion (el filtro es lista negra: un sinonimo la esquiva), prompts versionados, supervision con interrupt() real y matriz de 8 riesgos propios."
+  }
+}
