@@ -23,3 +23,5 @@ Thumbs.db
 # Material privado (no se sube)
 privado/
 trazas_agente.jsonl
+vectorstore/
+registros_latencia_costo.jsonl.bak
