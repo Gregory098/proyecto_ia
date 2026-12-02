@@ -195,6 +195,15 @@ Ensayo real de rate limit: `python src/ensayo_rate_limit.py 10`
 - `src/rag_comun.py`, `src/preflight.py`: piezas compartidas y chequeo gratuito del índice.
 - Pruebas sin red (embeddings falsos): `pytest`.
 
+### Resultados medidos (corpus de 11 documentos, 12 chunks; chunk_size=350, overlap=50)
+
+- **Recuperación (k=3):** recall 1.000 y precisión 0.319. La precisión está limitada a 0.33 por diseño: cada pregunta tiene un único documento relevante y se recuperan 3. En las 11 preguntas con respuesta el documento correcto estuvo siempre dentro de los 3 y quedó en primer lugar.
+- **Comparación con k=1:** precisión 0.917 y recall 1.000 (el 0.917 es 11/12, porque el caso sin respuesta cuenta como 0.00). El detalle está en `resultados_evaluacion_k1.txt`. Se deja k=3 por defecto: el corpus es pequeño y cada pregunta tiene una sola respuesta, así que con una pregunta que necesite dos documentos k=1 perdería recall.
+- **Pregunta sin respuesta en el corpus (Docker):** el buscador igual devuelve k fragmentos, porque siempre trae los más cercanos. Quien evita la invención es el prompt: el modelo respondió que el contexto no alcanza para responder.
+- **Costo:** con k=3 la entrada fue de 280 a 290 tokens (≈ $0.00064 por consulta); con k=6 fue de 510 tokens (≈ $0.00109), unos 76% más de entrada para una respuesta igual de buena. Las tarifas son referenciales, no las reales.
+- **Latencia:** el total por consulta varió entre 1.0 y 2.4 segundos. Con solo 4 muestras la variación se explica por la red y la primera llamada, así que no permite concluir que k altere la latencia.
+- **Límites:** las etiquetas de relevancia las escribí yo leyendo el corpus, antes de ver los resultados; el corpus es propio y pequeño; y precisión/recall miden si se recuperó el documento correcto, no si la respuesta final es buena.
+
 ## Derechos
 
 Entrega académica. Todos los derechos reservados (ver `NOTICE.md`).
