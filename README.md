@@ -185,6 +185,16 @@ Ensayo real de rate limit: `python src/ensayo_rate_limit.py 10`
 - `docs/limites_autonomia_agente.md`: límites de autonomía del agente (entrega Core del Bloque 23).
 - Pruebas sin red con un modelo falso: `pytest`.
 
+## RAG y bases de datos vectoriales (Unidad 2.5)
+
+- `src/corpus_proyecto.py`: corpus propio (11 documentos con su `fuente`, extraídos de lo que hace cada módulo del repo).
+- `src/indexar_corpus.py` (Bloques 24-25): chunking recursivo + embeddings reales de Gemini + persistencia en Chroma (`vectorstore/`, ignorada por git).
+- `src/recuperacion.py` (Bloque 26): recuperación semántica y prompt dinámico con contexto numerado y fuente citada.
+- `src/evaluacion_recuperacion.py` (Bloque 27): precision@k / recall@k sobre 12 casos etiquetados antes de recuperar; registro en `resultados_evaluacion.txt`.
+- `src/registro_rag.py` + `src/resumen_registros.py` (Bloque 28 Core): latencia por etapa y tokens reales por consulta -> `registros_latencia_costo.jsonl`.
+- `src/rag_comun.py`, `src/preflight.py`: piezas compartidas y chequeo gratuito del índice.
+- Pruebas sin red (embeddings falsos): `pytest`.
+
 ## Derechos
 
 Entrega académica. Todos los derechos reservados (ver `NOTICE.md`).
