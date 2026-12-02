@@ -220,6 +220,20 @@ lo que se busca es una salida con estructura consistente (JSON con `categoria` y
 - `decision_personalizacion.md`: la decisión fundamentada (problema, puntaje, técnica elegida, qué haría falta).
 - Pruebas sin red: `tests/test_u26.py`.
 
+## Observabilidad, seguridad y gobernanza técnica (Unidad 2.7)
+
+- `src/logging_rag.py` (Bloque 31): flujo RAG auditable. Logs en JSON con `trace_id` (contextvars), registro de
+  consumo (tokens reales) y defensa contra inyección de prompt en tres capas: roles separados, contexto
+  delimitado con `<contexto>` y filtro de patrones sobre lo recuperado. Los logs guardan longitud y huella,
+  nunca el texto de la pregunta ni de los documentos. Evidencia de una corrida real en `logs_rag.jsonl`.
+- `src/registro_prompts.py` (Bloque 32): versionado del prompt de sistema con huella, autor, nota y modelo;
+  se guarda en `registro_prompts.json`. Una prueba falla si el prompt del código no está registrado.
+- `src/grafo_supervision.py` (Bloque 32): punto de supervisión humana con LangGraph (`interrupt`): una versión
+  nueva del prompt no se activa hasta que una persona aprueba; solo un `True` literal aprueba.
+- `src/matriz_riesgos.py` (Bloque 32 Core): matriz con 8 riesgos reales del proyecto, validada por código;
+  el resultado queda en `matriz_riesgos.md`.
+- Pruebas sin red: `tests/test_u27.py`.
+
 ## Derechos
 
 Entrega académica. Todos los derechos reservados (ver `NOTICE.md`).
