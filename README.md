@@ -204,6 +204,22 @@ Ensayo real de rate limit: `python src/ensayo_rate_limit.py 10`
 - **Latencia:** el total por consulta varió entre 1.0 y 2.4 segundos. Con solo 4 muestras la variación se explica por la red y la primera llamada, así que no permite concluir que k altere la latencia.
 - **Límites:** las etiquetas de relevancia las escribí yo leyendo el corpus, antes de ver los resultados; el corpus es propio y pequeño; y precisión/recall miden si se recuperó el documento correcto, no si la respuesta final es buena.
 
+## Personalización de modelos: RAG, fine-tuning y soft-prompting (Unidad 2.6)
+
+Caso elegido: el clasificador de mensajes de soporte de `src/enrutamiento.py`. El modelo ya sabe
+distinguir preguntas, quejas y sugerencias (no le falta información, así que no es un caso de RAG);
+lo que se busca es una salida con estructura consistente (JSON con `categoria` y `urgencia`).
+
+- `src/verificar_entorno.py`: comprueba, sin llamar a la API, el SDK `google-genai`, sus tipos de tuning y la clave.
+- `src/dataset_tuning.py` (Bloque 29): 15 ejemplos etiquetados (5 por categoría), balance, validación de formato
+  y de valores permitidos, y construcción del trabajo de PEFT. No llama a la API salvo con `--enviar`.
+- `src/medir_formato.py` (Bloque 30): mide, con 20 llamadas reales al modelo base, cuántas respuestas
+  cumplen el formato (criterio estricto: JSON crudo, sin limpiar). Resultado en `resultado_formato.json`.
+- `src/decision.py` (Bloque 30 Core): aplica el método de decisión de cinco preguntas usando esa medición y
+  genera el esqueleto de `decision_personalizacion.md`; con `--sensibilidad` cambia una respuesta a la vez.
+- `decision_personalizacion.md`: la decisión fundamentada (problema, puntaje, técnica elegida, qué haría falta).
+- Pruebas sin red: `tests/test_u26.py`.
+
 ## Derechos
 
 Entrega académica. Todos los derechos reservados (ver `NOTICE.md`).

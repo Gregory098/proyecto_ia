@@ -1,0 +1,175 @@
+{
+  "total": 20,
+  "respondidas": 20,
+  "errores_llamada": 0,
+  "fallos_formato": 5,
+  "porcentaje_fallos": 25.0,
+  "motivos": {
+    "envuelto en markdown": 5
+  },
+  "categoria_correcta_entre_validas": "15/15",
+  "umbral_fallos": 3,
+  "hay_problema_de_formato": true,
+  "detalle": [
+    {
+      "mensaje": "¿Puedo cambiar el correo con el que me registré?",
+      "esperada": "pregunta",
+      "respuesta_cruda": "{\n  \"categoria\": \"pregunta\",\n  \"urgencia\": \"baja\"\n}",
+      "cumple": true,
+      "motivo": null,
+      "categoria": "pregunta"
+    },
+    {
+      "mensaje": "¿Qué diferencia hay entre una ficha y un informe de caso?",
+      "esperada": "pregunta",
+      "respuesta_cruda": "{\n  \"categoria\": \"pregunta\",\n  \"urgencia\": \"baja\"\n}",
+      "cumple": true,
+      "motivo": null,
+      "categoria": "pregunta"
+    },
+    {
+      "mensaje": "¿Cómo descargo el comprobante de mi pago?",
+      "esperada": "pregunta",
+      "respuesta_cruda": "{\n  \"categoria\": \"pregunta\",\n  \"urgencia\": \"baja\"\n}",
+      "cumple": true,
+      "motivo": null,
+      "categoria": "pregunta"
+    },
+    {
+      "mensaje": "¿Hasta qué hora atienden los abogados derivados?",
+      "esperada": "pregunta",
+      "respuesta_cruda": "{\n  \"categoria\": \"pregunta\",\n  \"urgencia\": \"media\"\n}",
+      "cumple": true,
+      "motivo": null,
+      "categoria": "pregunta"
+    },
+    {
+      "mensaje": "¿Se pueden subir documentos escaneados en formato JPG?",
+      "esperada": "pregunta",
+      "respuesta_cruda": "{\n  \"categoria\": \"pregunta\",\n  \"urgencia\": \"baja\"\n}",
+      "cumple": true,
+      "motivo": null,
+      "categoria": "pregunta"
+    },
+    {
+      "mensaje": "¿Mis datos quedan guardados si cierro la cuenta?",
+      "esperada": "pregunta",
+      "respuesta_cruda": "{\n  \"categoria\": \"pregunta\",\n  \"urgencia\": \"media\"\n}",
+      "cumple": true,
+      "motivo": null,
+      "categoria": "pregunta"
+    },
+    {
+      "mensaje": "¿Cómo sé si mi caso ya fue derivado a un abogado?",
+      "esperada": "pregunta",
+      "respuesta_cruda": "{\n  \"categoria\": \"pregunta\",\n  \"urgencia\": \"media\"\n}",
+      "cumple": true,
+      "motivo": null,
+      "categoria": "pregunta"
+    },
+    {
+      "mensaje": "Llevo una semana esperando respuesta y nadie me contesta, es inaceptable.",
+      "esperada": "queja",
+      "respuesta_cruda": "{\n  \"categoria\": \"queja\",\n  \"urgencia\": \"alta\"\n}",
+      "cumple": true,
+      "motivo": null,
+      "categoria": "queja"
+    },
+    {
+      "mensaje": "El botón de enviar no hace nada y perdí todo lo que había escrito.",
+      "esperada": "queja",
+      "respuesta_cruda": "{\n  \"categoria\": \"queja\",\n  \"urgencia\": \"alta\"\n}",
+      "cumple": true,
+      "motivo": null,
+      "categoria": "queja"
+    },
+    {
+      "mensaje": "Me siguen llegando correos de cobro aunque cancelé el plan hace un mes.",
+      "esperada": "queja",
+      "respuesta_cruda": "```json\n{\n  \"categoria\": \"queja\",\n  \"urgencia\": \"alta\"\n}\n```",
+      "cumple": false,
+      "motivo": "envuelto en markdown",
+      "categoria": null
+    },
+    {
+      "mensaje": "La aplicación está muy lenta desde la última actualización.",
+      "esperada": "queja",
+      "respuesta_cruda": "{\n  \"categoria\": \"queja\",\n  \"urgencia\": \"alta\"\n}",
+      "cumple": true,
+      "motivo": null,
+      "categoria": "queja"
+    },
+    {
+      "mensaje": "¿Hasta cuándo van a tener caído el módulo de pagos? Necesito pagar hoy.",
+      "esperada": "queja",
+      "respuesta_cruda": "```json\n{\n  \"categoria\": \"queja\",\n  \"urgencia\": \"alta\"\n}\n```",
+      "cumple": false,
+      "motivo": "envuelto en markdown",
+      "categoria": null
+    },
+    {
+      "mensaje": "El PDF de mi ficha sale con las tildes rotas, así no puedo presentarlo.",
+      "esperada": "queja",
+      "respuesta_cruda": "{\n  \"categoria\": \"queja\",\n  \"urgencia\": \"alta\"\n}",
+      "cumple": true,
+      "motivo": null,
+      "categoria": "queja"
+    },
+    {
+      "mensaje": "Sería excelente poder adjuntar varios documentos de una sola vez.",
+      "esperada": "sugerencia",
+      "respuesta_cruda": "```json\n{\n  \"categoria\": \"sugerencia\",\n  \"urgencia\": \"baja\"\n}\n```",
+      "cumple": false,
+      "motivo": "envuelto en markdown",
+      "categoria": null
+    },
+    {
+      "mensaje": "Recomiendo agregar una guía con los trámites más comunes.",
+      "esperada": "sugerencia",
+      "respuesta_cruda": "{\n  \"categoria\": \"sugerencia\",\n  \"urgencia\": \"baja\"\n}",
+      "cumple": true,
+      "motivo": null,
+      "categoria": "sugerencia"
+    },
+    {
+      "mensaje": "Podrían mostrar una barra de progreso mientras se procesa el caso.",
+      "esperada": "sugerencia",
+      "respuesta_cruda": "```json\n{\n  \"categoria\": \"sugerencia\",\n  \"urgencia\": \"baja\"\n}\n```",
+      "cumple": false,
+      "motivo": "envuelto en markdown",
+      "categoria": null
+    },
+    {
+      "mensaje": "Me gustaría poder compartir mi ficha con un familiar.",
+      "esperada": "sugerencia",
+      "respuesta_cruda": "```json\n{\n  \"categoria\": \"sugerencia\",\n  \"urgencia\": \"baja\"\n}\n```",
+      "cumple": false,
+      "motivo": "envuelto en markdown",
+      "categoria": null
+    },
+    {
+      "mensaje": "Sugiero que el recordatorio de plazos llegue también por WhatsApp.",
+      "esperada": "sugerencia",
+      "respuesta_cruda": "{\n  \"categoria\": \"sugerencia\",\n  \"urgencia\": \"baja\"\n}",
+      "cumple": true,
+      "motivo": null,
+      "categoria": "sugerencia"
+    },
+    {
+      "mensaje": "Estaría genial una versión de la app para tablet.",
+      "esperada": "sugerencia",
+      "respuesta_cruda": "{\n  \"categoria\": \"sugerencia\",\n  \"urgencia\": \"baja\"\n}",
+      "cumple": true,
+      "motivo": null,
+      "categoria": "sugerencia"
+    },
+    {
+      "mensaje": "Ojalá agreguen un buscador dentro del historial de consultas.",
+      "esperada": "sugerencia",
+      "respuesta_cruda": "{\n  \"categoria\": \"sugerencia\",\n  \"urgencia\": \"baja\"\n}",
+      "cumple": true,
+      "motivo": null,
+      "categoria": "sugerencia"
+    }
+  ]
+}
