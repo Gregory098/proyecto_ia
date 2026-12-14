@@ -54,3 +54,11 @@ Cliente (persona / empresa)
 1. ¿Qué materias se atienden primero (laboral y ley Karin tienen más ejemplos en el repo)?
 2. ¿Quién valida el corpus de orientaciones: el abogado colaborador?
 3. ¿La comisión será porcentual, fija por caso o mixta?
+
+## Entradas que el MVP no cubre (observación de un abogado)
+
+Los clientes reales envían relatos largos, desordenados, con faltas de ortografía, y a veces en fotos o audios. El MVP del Gate 3 recibe solo texto. Leer fotos (OCR) y transcribir audios queda para la Fase 2, junto con la interfaz web.
+
+## Medir el valor real (observación de un abogado)
+
+Una automatización que no cambia nada no justifica la plataforma. La mejora debe medirse: tiempo de primera respuesta al cliente y horas del abogado por caso, antes y después. Con casos reales se podrá comprobar si el tiempo baja de días a horas. El MVP solo mide la latencia del servicio (RNF-01).
