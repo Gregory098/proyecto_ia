@@ -19,7 +19,7 @@ class CasoEntrada(BaseModel):
     model_config = ConfigDict(str_strip_whitespace=True)
 
     relato: str = Field(
-        min_length=1,
+        min_length=10,
         max_length=5000,
         description="Relato del caso con las palabras del cliente "
         "(entre 10 y 5000 caracteres).",
