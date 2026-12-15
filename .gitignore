@@ -25,3 +25,4 @@ privado/
 trazas_agente.jsonl
 vectorstore/
 registros_latencia_costo.jsonl.bak
+registro_casos.jsonl
