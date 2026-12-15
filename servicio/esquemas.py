@@ -22,7 +22,7 @@ class CasoEntrada(BaseModel):
         min_length=1,
         max_length=5000,
         description="Relato del caso con las palabras del cliente "
-        "(entre 1 y 5000 caracteres).",
+        "(entre 10 y 5000 caracteres).",
         examples=["Me despidieron sin carta de aviso y no me pagaron el finiquito"],
     )
     tipo_cliente: TipoCliente = Field(
@@ -57,3 +57,16 @@ class CasoRegistrado(BaseModel):
     materia: Materia = Field(description="Materia jurídica probable.")
     urgencia: Urgencia = Field(description="Urgencia estimada.")
     fecha: str = Field(description="Fecha y hora de registro (UTC).")
+
+
+class CampoInvalido(BaseModel):
+    campo: str = Field(description="Campo que no cumple la regla.")
+    problema: str = Field(description="Qué regla incumple.")
+
+
+class ErrorRespuesta(BaseModel):
+    codigo: str = Field(description="Código estable del error.")
+    mensaje: str = Field(description="Explicación legible del error.")
+    campos: list[CampoInvalido] | None = Field(
+        default=None, description="Detalle por campo, si aplica."
+    )

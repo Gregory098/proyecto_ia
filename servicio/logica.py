@@ -41,7 +41,7 @@ CORPUS = [
     },
     {
         "fuente": "orientacion_acoso_laboral.md",
-        "palabras": ("acoso", "hostigamiento", "maltrato", "karin"),
+        "palabras": ("acoso", "hostig", "maltrato", "karin"),
         "texto": "Ante acoso o violencia en el trabajo existen procedimientos "
         "de denuncia. Conserva mensajes, fechas y testigos.",
     },
@@ -67,7 +67,7 @@ CORPUS = [
 
 # Reglas de triage simulado: (materia, urgencia, palabras). Gana la primera.
 REGLAS_TRIAGE = [
-    ("ley_karin", "alta", ("acoso", "hostigamiento", "maltrato", "karin")),
+    ("ley_karin", "alta", ("acoso", "hostig", "maltrato", "karin")),
     ("penal", "alta", ("denuncia", "querella", "robo", "estafa", "detenido")),
     ("laboral", "media", ("despid", "finiquito", "horas extra", "sueldo",
                           "contrato de trabajo", "licencia")),

@@ -1,15 +1,36 @@
 """Capa HTTP: recibe datos validados, llama a logica.py y devuelve el modelo."""
-from fastapi import FastAPI, HTTPException
+from typing import Annotated
+
+from fastapi import FastAPI, HTTPException, Path
 
 from servicio import logica
-from servicio.esquemas import CasoEntrada, CasoRegistrado, CasoRespuesta
+from servicio.errores import registrar
+from servicio.esquemas import (
+    CasoEntrada,
+    CasoRegistrado,
+    CasoRespuesta,
+    ErrorRespuesta,
+)
 
 app = FastAPI(
     title="Lex Innova: triage de casos",
-    version="0.1.0",
+    version="0.2.0",
     description="Ordena el relato de un caso jurídico y deja el caso "
     "pendiente de revisión de un abogado. La orientación es provisoria.",
 )
+registrar(app)
+
+ERRORES = {
+    404: {"model": ErrorRespuesta, "description": "El recurso no existe."},
+    422: {"model": ErrorRespuesta, "description": "Entrada inválida."},
+}
+ERRORES_CASOS = {
+    422: ERRORES[422],
+    503: {
+        "model": ErrorRespuesta,
+        "description": "El modelo no está disponible; reintentar.",
+    },
+}
 
 
 @app.get("/salud", tags=["sistema"], summary="Comprobar el servicio")
@@ -22,6 +43,7 @@ def salud():
     response_model=CasoRespuesta,
     tags=["casos"],
     summary="Recibir un caso",
+    responses=ERRORES_CASOS,
 )
 def recibir_caso(entrada: CasoEntrada):
     """Ordena el caso, orienta con fuentes y lo deja pendiente de abogado."""
@@ -29,8 +51,8 @@ def recibir_caso(entrada: CasoEntrada):
         datos = logica.procesar_caso(entrada.relato, entrada.tipo_cliente)
     except logica.ModeloNoDisponible:
         raise HTTPException(
-            status_code=503,
-            detail="El servicio no está disponible por ahora. Reintenta en unos minutos.",
+            503,
+            "El servicio no esta disponible por ahora. Reintenta en unos minutos.",
         )
     return CasoRespuesta(**datos)
 
@@ -40,10 +62,20 @@ def recibir_caso(entrada: CasoEntrada):
     response_model=CasoRegistrado,
     tags=["casos"],
     summary="Consultar un caso registrado",
+    responses={404: ERRORES[404], 422: ERRORES[422]},
 )
-def consultar_caso(caso_id: str):
+def consultar_caso(
+    caso_id: Annotated[
+        str,
+        Path(
+            pattern=r"^CASO-\d{4}$",
+            description="Identificador con formato CASO-0000.",
+            examples=["CASO-0001"],
+        ),
+    ],
+):
     """Devuelve el estado de un caso ya registrado."""
     fila = logica.obtener_caso(caso_id)
     if fila is None:
-        raise HTTPException(status_code=404, detail=f"No existe el caso {caso_id}.")
+        raise HTTPException(404, f"No existe el caso {caso_id}.")
     return CasoRegistrado(**fila)

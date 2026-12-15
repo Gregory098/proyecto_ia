@@ -8,7 +8,7 @@ Las personas y las empresas que enfrentan un problema jurídico o administrativo
 
 ### Requerimientos funcionales
 
-- RF-01: El cliente envía el relato de su caso y su tipo (persona o empresa) a un endpoint y recibe en JSON la materia, la urgencia y un resumen de los hechos.
+- RF-01: El cliente envía el relato de su caso y su tipo (persona o empresa) a un endpoint y recibe en JSON la materia, la urgencia y un resumen de los hechos. El relato debe tener entre 10 y 5000 caracteres.
 - RF-02: La respuesta incluye una orientación general con al menos una fuente citada y una advertencia de que debe confirmarla un abogado. Solo se citan fuentes recuperadas del corpus; si no hay una orientación pertinente, la lista de fuentes va vacía y la advertencia se mantiene.
 - RF-03: Cada caso recibido queda en estado "pendiente_revision_abogado" y guardado en un registro, y ninguna respuesta se presenta como definitiva.
 - RF-04: Para cada caso se genera un informe preescrito para el abogado con los hechos, la materia probable y los datos que faltan preguntar.
