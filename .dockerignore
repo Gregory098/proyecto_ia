@@ -1,0 +1,15 @@
+.git
+.gitignore
+.venv
+venv
+.venv-viejo
+__pycache__
+*.pyc
+.env
+.env.*
+tests
+docs
+extra
+vectorstore
+registro_casos.jsonl
+.pytest_cache
