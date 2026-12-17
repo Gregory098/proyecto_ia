@@ -8,6 +8,7 @@ WORKDIR /app
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
+# Se copia a interfaz/main.py para que uvicorn lo importe como "interfaz.main".
 COPY main.py interfaz/main.py
 
 RUN useradd --create-home --uid 10001 app

@@ -4,8 +4,11 @@ services:
   api:
     build: .
     image: lex-innova/api:0.2
+    # El HEALTHCHECK de la API esta en el Dockerfile de la raiz (consulta /salud).
+    # Compose lo usa para saber cuando la API esta "healthy".
     environment:
       GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-}
       ENTORNO: ${ENTORNO:-desarrollo}
     ports:
       - "8000:8000"
@@ -17,6 +20,7 @@ services:
       API_URL: http://api:8000
     ports:
       - "8080:8000"
+    # La interfaz arranca solo cuando la API esta "healthy".
     depends_on:
       api:
         condition: service_healthy

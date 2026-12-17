@@ -59,7 +59,10 @@ minutos. Cuando termine, la solución queda en estas direcciones:
    la API rechaza el caso con un 422).
 4. Abre http://127.0.0.1:8000/salud: debe responder
    `{"estado":"ok","entorno":"desarrollo","modelo":"sin clave"}`.
-5. Opcional: `python verificar_stack.py` levanta la solución, ejecuta los 17
+5. Opcional (los pasos 1 a 4 ya bastan para validar el despliegue; este paso
+   necesita `httpx2`, ver Requisitos, y sin ella falla con
+   `ModuleNotFoundError`, que no indica un problema del despliegue):
+   `python verificar_stack.py` levanta la solución, ejecuta los 17
    casos de `casos.py`, prueba el formulario y la apaga. Debe terminar con
    "7 de 7 comprobaciones cumplidas". Otros verificadores:
    `python verificar_dockerfile.py` (7 de 7 reglas),
