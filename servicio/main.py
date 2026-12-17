@@ -11,6 +11,7 @@ from servicio.esquemas import (
     CasoRespuesta,
     ErrorRespuesta,
 )
+from servicio import config
 
 app = FastAPI(
     title="Lex Innova: triage de casos",
@@ -35,7 +36,8 @@ ERRORES_CASOS = {
 
 @app.get("/salud", tags=["sistema"], summary="Comprobar el servicio")
 def salud():
-    return {"estado": "ok"}
+    modelo = "configurado" if config.modelo_configurado() else "sin clave"
+    return {"estado": "ok", "entorno": config.entorno(), "modelo": modelo}
 
 
 @app.post(

@@ -26,3 +26,7 @@ trazas_agente.jsonl
 vectorstore/
 registros_latencia_costo.jsonl.bak
 registro_casos.jsonl
+*.pyc
+.pytest_cache/
+requirements-completo.bak
+servicio/main.py.bak38
