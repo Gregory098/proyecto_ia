@@ -16,8 +16,15 @@ pierde al ejecutar `docker compose down`.
 - Docker con Compose. Comprueba con `docker compose version`.
 - Los puertos 8000 y 8080 libres en tu equipo.
 - Opcional, solo para los verificadores: Python 3.10 o superior y la
-  librería `httpx2`. Instálala con `pip install httpx2==2.16.2` dentro de un
-  entorno virtual.
+  librería `httpx2`. Instálala dentro de un entorno virtual (en Ubuntu, fuera
+  de uno, `pip install` falla con `externally-managed-environment`):
+
+      python3 -m venv .venv
+      source .venv/bin/activate
+      pip install httpx2==2.16.2
+
+  Deja ese entorno activado al ejecutar los verificadores: dentro de él
+  existe el comando `python`; fuera, en Ubuntu, solo existe `python3`.
 
 ## Configuración
 
@@ -57,7 +64,9 @@ minutos. Cuando termine, la solución queda en estas direcciones:
    mensaje de error en rojo sobre el campo `relato`: "String should have at
    least 10 characters" (el texto viene en inglés de la librería de validación;
    la API rechaza el caso con un 422).
-4. Abre http://127.0.0.1:8000/salud: debe responder
+4. Ejecuta `docker compose ps`. Si la interfaz muestra `health: starting`,
+   espera unos 20 segundos y repite hasta ver `healthy` en los dos
+   servicios. Después abre http://127.0.0.1:8000/salud: debe responder
    `{"estado":"ok","entorno":"desarrollo","modelo":"sin clave"}`.
 5. Opcional (los pasos 1 a 4 ya bastan para validar el despliegue; este paso
    necesita `httpx2`, ver Requisitos, y sin ella falla con
