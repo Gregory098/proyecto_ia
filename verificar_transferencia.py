@@ -43,10 +43,10 @@ def meta_cumplida():
         return False, "no hay pasadas registradas"
     ultima = t.PASADAS[-1]
     if reg.cumple(ultima):
-        return True, (f"la pasada {ultima['numero']} llego en "
-                      f"{ultima['minutos']} min y sin preguntas")
-    return False, (f"la ultima pasada tardo {ultima['minutos']} min con "
-                   f"{ultima['preguntas_al_autor']} preguntas")
+        return True, (f"la pasada {ultima['numero']} llego a la respuesta "
+                      "y sin preguntas")
+    return False, (f"la ultima pasada tuvo "
+                   f"{ultima['preguntas_al_autor']} preguntas y no cumple")
 
 
 def preguntas_coherentes():

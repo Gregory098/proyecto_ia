@@ -21,6 +21,16 @@ Tiene tres operaciones, todas documentadas con ejemplos reales en
 - `GET /casos/{caso_id}`: estado de un caso ya registrado, con el formato
   `CASO-0000`.
 
+## Obtener el proyecto
+
+```
+git clone https://github.com/Gregory098/proyecto_ia.git
+cd proyecto_ia
+```
+
+Todos los comandos de este documento se ejecutan desde esa carpeta, la
+raíz del repositorio.
+
 ## Requisitos
 
 - Docker con Compose. Comprueba con `docker compose version`.
@@ -54,6 +64,14 @@ las pruebas.
 1. Copia el archivo de ejemplo. En macOS o Linux: `cp .env.example .env`.
    En Windows PowerShell: `Copy-Item .env.example .env`.
 2. Completa los valores en `.env`. El archivo `.env` no se sube a git.
+
+Contenido de .env.example (las claves quedan vacías a propósito):
+
+```
+GEMINI_API_KEY=
+GEMINI_MODEL=nombre_del_modelo
+ENTORNO=desarrollo
+```
 
 - `GEMINI_API_KEY` (secreto): clave de la API de Gemini. Puede quedar vacía:
   el servicio arranca y `/salud` dice "sin clave". Hoy el motor simulado no
@@ -113,7 +131,13 @@ python -m uvicorn servicio.main:app --port 8000
    "7 de 7 comprobaciones cumplidas". Otros verificadores:
    `python verificar_dockerfile.py` (7 de 7 reglas),
    `python buscar_secretos.py lex-innova/api:0.2` (5 de 5) y
-   `python verificar_entrega.py` (7 de 7).
+   `python verificar_entrega.py` (7 de 7). De las entregas siguientes:
+   `python verificar_matriz.py`, `python verificar_riesgos.py`,
+   `python verificar_mitigaciones.py` (ataques, alucinaciones y fugas)
+   y `python verificar_decisiones.py`.
+   Se ejecutan desde la raíz del repositorio, con el entorno de la
+   instalación activo; solo
+   `verificar_stack.py` y `buscar_secretos.py` necesitan Docker en marcha.
 
 En Windows PowerShell, `curl` es otra orden: usa `curl.exe` o los ejemplos
 en Python de `docs/api.md`.
@@ -188,8 +212,10 @@ se decidió.
 - `interfaz/`: el formulario web y su contenedor.
 - `tests/`: pruebas del proyecto; las del servicio están en `tests/parciales/`.
 - `docs/`: ficha, matrices, registros, decisiones, limitaciones y `docs/api.md`.
+  Son registros de apoyo: no hacen falta para ejecutar el servicio.
 - `verificar_*.py`: comprobaciones ejecutables de cada entrega.
 - `compose.yaml` y `Dockerfile`: cómo se construye y se levanta.
+  No hay variantes de Compose ni perfiles: hay un solo `compose.yaml`.
 
 ## Problemas frecuentes
 

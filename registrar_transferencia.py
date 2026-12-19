@@ -27,9 +27,14 @@ def huella():
 
 
 def cumple(pasada):
+    en_tiempo = (
+        t.META["minutos"] is None
+        or (pasada["minutos"] is not None
+            and pasada["minutos"] <= t.META["minutos"])
+    )
     return (
         pasada["llego_a_respuesta"]
-        and pasada["minutos"] <= t.META["minutos"]
+        and en_tiempo
         and pasada["preguntas_al_autor"] <= t.META["preguntas"]
     )
 
@@ -39,7 +44,8 @@ def resumen():
     for p in t.PASADAS:
         veredicto = "cumple la meta" if cumple(p) else "no cumple"
         lineas.append(
-            f"pasada {p['numero']}: {p['minutos']} min, "
+            f"pasada {p['numero']}: "
+            f"{str(p['minutos']) + ' min' if p['minutos'] is not None else 'tiempo no medido'}, "
             f"{p['preguntas_al_autor']} preguntas, {veredicto}"
         )
     estados = [o["estado"] for o in t.OBSERVACIONES]
@@ -52,14 +58,21 @@ def resumen():
     return lineas
 
 
+def meta_texto():
+    if t.META["minutos"] is None:
+        return ("Meta: llegar a la primera respuesta sin preguntas al autor "
+                "(lector IA: el tiempo no se mide).")
+    return ("Meta: llegar a la primera respuesta en "
+            f"{t.META['minutos']} minutos o menos y sin preguntas.")
+
+
 def escribir_registro():
     lineas = [
         "# Prueba de transferencia",
         "",
         f"Fecha: {date.today().isoformat()}",
         f"Lector: {t.LECTOR}",
-        "Meta: llegar a la primera respuesta en "
-        f"{t.META['minutos']} minutos o menos y sin preguntas.",
+        meta_texto(),
         f"Huella del registro: {huella()}",
         "",
         "## Pasadas",
@@ -70,7 +83,7 @@ def escribir_registro():
     for p in t.PASADAS:
         veredicto = "cumple" if cumple(p) else "no cumple"
         lineas.append(
-            f"| {p['numero']} | {p['minutos']} | "
+            f"| {p['numero']} | {p['minutos'] if p['minutos'] is not None else 'no medido'} | "
             f"{p['preguntas_al_autor']} | {veredicto} |"
         )
     lineas += [

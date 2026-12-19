@@ -54,10 +54,12 @@ Ordena el caso, orienta con fuentes y lo deja pendiente de abogado.
 
 **Cuerpo (JSON)**
 
-| Campo | Regla | Descripcion |
-|-------|-------|-------------|
-| `relato` | 10 a 5000 caracteres | Relato del caso con las palabras del cliente (entre 10 y 5000 caracteres). |
-| `tipo_cliente` | uno de: persona, empresa | Tipo de cliente: 'persona' o 'empresa'. |
+| Campo | Obligatorio | Regla | Descripcion |
+|-------|-------------|-------|-------------|
+| `relato` | Si | 10 a 5000 caracteres | Relato del caso con las palabras del cliente (entre 10 y 5000 caracteres). |
+| `tipo_cliente` | Si | uno de: persona, empresa | Tipo de cliente: 'persona' o 'empresa'. |
+
+Los campos que no estan en esta tabla se ignoran.
 
 **Respuestas**
 
@@ -75,6 +77,12 @@ Ordena el caso, orienta con fuentes y lo deja pendiente de abogado.
 | `urgencia` | baja, media o alta. |
 | `fuentes` | Documentos del corpus que respaldan la orientacion; lista vacia si ninguno es pertinente (no se inventa una fuente). |
 | `estado` | Siempre pendiente_revision_abogado: la IA prepara y el abogado decide. |
+
+**Notas**
+
+- El identificador es correlativo (CASO-0001, CASO-0002...) y el formato admite hasta CASO-9999.
+- El servicio no limita la tasa de peticiones; el registro de casos usa un candado para no repetir identificadores.
+- El 503 esta reservado para cuando el modelo real no responde. Con el motor simulado actual no se produce; si aparece, el cliente puede reintentar pasados unos minutos. El 502 lo da la interfaz web cuando no alcanza a la API.
 
 **Ejemplos**
 

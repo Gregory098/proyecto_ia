@@ -43,6 +43,7 @@ def ejecutar(orden, carpeta, entorno):
     )
     texto = r.stdout + r.stderr
     salida = [l for l in texto.splitlines() if l.strip()]
+    ejecutar.salida = salida
     return r.returncode, (salida[-1][:110] if salida else "")
 
 
@@ -135,6 +136,10 @@ def recorrido(resultados):
              f"{len(pasos)} comandos del README terminaron bien")
         codigo, ultima = ejecutar("python -m pytest -q", clon, entorno)
         paso(resultados, "FRIO-3", "pruebas", codigo == 0, ultima)
+        if codigo != 0:
+            print("      --- ultimas lineas de pytest ---")
+            for linea in ejecutar.salida[-15:]:
+                print("      " + linea[:150])
         arranque = lineas_de_codigo(texto, "arrancar", "uvicorn")
         if not arranque:
             paso(resultados, "FRIO-4", "arranque", False,

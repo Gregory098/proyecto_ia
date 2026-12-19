@@ -135,7 +135,16 @@ def datos_extra(metodo, ruta):
         lineas = ["**Valores de la respuesta**", "",
                   "| Campo | Valores |", "|-------|---------|"]
         lineas += [f"| `{n}` | {t} |" for n, t in VALORES_CASO.items()]
-        return lineas + [""]
+        lineas += ["", "**Notas**", "",
+                   "- El identificador es correlativo (CASO-0001, CASO-0002...) "
+                   "y el formato admite hasta CASO-9999.",
+                   "- El servicio no limita la tasa de peticiones; el registro "
+                   "de casos usa un candado para no repetir identificadores.",
+                   "- El 503 esta reservado para cuando el modelo real no "
+                   "responde. Con el motor simulado actual no se produce; si "
+                   "aparece, el cliente puede reintentar pasados unos minutos. "
+                   "El 502 lo da la interfaz web cuando no alcanza a la API.", ""]
+        return lineas
     return []
 
 
@@ -154,12 +163,16 @@ def seccion_operacion(cliente, spec, metodo, ruta, op):
     if "requestBody" in op:
         ref = op["requestBody"]["content"]["application/json"]
         campos = esquema_de(spec, ref["schema"]["$ref"])["properties"]
+        obligatorios = esquema_de(spec, ref["schema"]["$ref"]).get("required", [])
         lineas += ["**Cuerpo (JSON)**", "",
-                   "| Campo | Regla | Descripcion |",
-                   "|-------|-------|-------------|"]
+                   "| Campo | Obligatorio | Regla | Descripcion |",
+                   "|-------|-------------|-------|-------------|"]
         for nombre, e in campos.items():
-            lineas.append(f"| `{nombre}` | {regla(e)} | {e.get('description', '')} |")
-        lineas.append("")
+            si = "Si" if nombre in obligatorios else "No"
+            lineas.append(
+                f"| `{nombre}` | {si} | {regla(e)} | {e.get('description', '')} |"
+            )
+        lineas += ["", "Los campos que no estan en esta tabla se ignoran.", ""]
     lineas += ["**Respuestas**", "", "| Estado | Significado |",
                "|--------|-------------|"]
     for codigo, r in op["responses"].items():
