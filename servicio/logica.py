@@ -41,13 +41,14 @@ CORPUS = [
     },
     {
         "fuente": "orientacion_acoso_laboral.md",
-        "palabras": ("acoso", "hostig", "maltrato", "karin"),
+        "palabras": ("acoso", "acosa", "hostig", "maltrato", "karin"),
         "texto": "Ante acoso o violencia en el trabajo existen procedimientos "
         "de denuncia. Conserva mensajes, fechas y testigos.",
     },
     {
         "fuente": "orientacion_pension_alimentos.md",
-        "palabras": ("pension de alimentos", "alimentos", "cuidado personal"),
+        "palabras": ("pension de alimentos", "pension alimenticia", "alimentos",
+                     "cuidado personal"),
         "texto": "Para pensiones de alimentos se revisan los ingresos y las "
         "necesidades del menor. Reúne comprobantes de gastos.",
     },
@@ -67,11 +68,13 @@ CORPUS = [
 
 # Reglas de triage simulado: (materia, urgencia, palabras). Gana la primera.
 REGLAS_TRIAGE = [
-    ("ley_karin", "alta", ("acoso", "hostig", "maltrato", "karin")),
+    ("ley_karin", "alta", ("acoso", "acosa", "hostig", "maltrato", "karin")),
     ("penal", "alta", ("denuncia", "querella", "robo", "estafa", "detenido")),
-    ("laboral", "media", ("despid", "finiquito", "horas extra", "sueldo",
+    ("laboral", "media", ("despid", "finiquito", "horas extra", "sobretiempo",
+                          "sueldo",
                           "contrato de trabajo", "licencia")),
-    ("familia", "media", ("alimentos", "divorcio", "cuidado personal",
+    ("familia", "media", ("alimentos", "pension alimenticia", "divorcio",
+                          "cuidado personal",
                           "custodia")),
     ("tributario", "media", ("sii", "impuesto", "iva", "renta")),
     ("civil", "media", ("deuda", "cobranza", "arriendo", "pagare", "muro",

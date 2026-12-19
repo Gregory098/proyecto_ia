@@ -39,3 +39,13 @@ def test_contrato_cada_entrada_tiene_fuente_y_texto():
         for entrada in encontradas:
             assert isinstance(entrada["fuente"], str)
             assert isinstance(entrada["texto"], str)
+
+
+def test_acosa_trae_la_orientacion_de_acoso():
+    assert _fuentes("Mi jefe me acosa") == ["orientacion_acoso_laboral.md"]
+
+
+def test_pension_alimenticia_trae_la_orientacion_de_pension():
+    assert _fuentes("No paga la pensión alimenticia") == [
+        "orientacion_pension_alimentos.md"
+    ]

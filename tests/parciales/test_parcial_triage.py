@@ -46,3 +46,15 @@ def test_contrato_devuelve_tres_textos_con_materia_y_urgencia_validas():
         assert materia in get_args(Materia)
         assert urgencia in get_args(Urgencia)
         assert isinstance(resumen, str)
+
+
+def test_acosa_tambien_es_ley_karin():
+    assert triage("Mi jefe me acosa todos los dias")[:2] == ("ley_karin", "alta")
+
+
+def test_pension_alimenticia_es_familia():
+    assert triage("Mi ex no paga la pensión alimenticia")[0] == "familia"
+
+
+def test_sobretiempo_es_laboral():
+    assert triage("Me obligan a trabajar sobretiempo")[0] == "laboral"
