@@ -83,6 +83,10 @@ Los campos que no estan en esta tabla se ignoran.
 - El identificador es correlativo (CASO-0001, CASO-0002...) y el formato admite hasta CASO-9999. Pasado ese numero el siguiente seria CASO-10000, que la consulta rechaza por tener cinco digitos; el proyecto trabaja con datos ficticios y no lo ha ampliado.
 - El servicio no limita la tasa de peticiones; el registro de casos usa un candado para no repetir identificadores.
 - El 503 esta reservado para cuando el modelo real no responde. Con el motor simulado actual no se produce; si aparece, el cliente puede reintentar pasados unos minutos. El 502 lo da la interfaz web cuando no alcanza a la API.
+- El 503 de la API usa la misma forma de error que el 422 (codigo y mensaje); su codigo es servicio_no_disponible.
+- CASO-0000 solo muestra la forma del formato: no existe ese identificador y el primer caso es CASO-0001.
+- En el motor simulado la urgencia sale de la materia detectada por palabras clave: alta para ley_karin y penal, media para laboral, familia, tributario y civil, y baja si no reconoce ninguna.
+- tipo_cliente distingue mayusculas: solo persona o empresa, en minusculas; cualquier otro valor da 422.
 
 **Ejemplos**
 

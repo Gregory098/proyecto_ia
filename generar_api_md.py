@@ -146,7 +146,17 @@ def datos_extra(metodo, ruta):
                    "- El 503 esta reservado para cuando el modelo real no "
                    "responde. Con el motor simulado actual no se produce; si "
                    "aparece, el cliente puede reintentar pasados unos minutos. "
-                   "El 502 lo da la interfaz web cuando no alcanza a la API.", ""]
+                   "El 502 lo da la interfaz web cuando no alcanza a la API.",
+                   "- El 503 de la API usa la misma forma de error que el 422 "
+                   "(codigo y mensaje); su codigo es servicio_no_disponible.",
+                   "- CASO-0000 solo muestra la forma del formato: no existe "
+                   "ese identificador y el primer caso es CASO-0001.",
+                   "- En el motor simulado la urgencia sale de la materia "
+                   "detectada por palabras clave: alta para ley_karin y "
+                   "penal, media para laboral, familia, tributario y civil, "
+                   "y baja si no reconoce ninguna.",
+                   "- tipo_cliente distingue mayusculas: solo persona o "
+                   "empresa, en minusculas; cualquier otro valor da 422.", ""]
         return lineas
     if ruta.startswith("/casos/") and metodo == "get":
         return ["**Valores de la respuesta**", "",

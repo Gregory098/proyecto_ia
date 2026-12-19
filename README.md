@@ -19,7 +19,8 @@ Tiene tres operaciones, todas documentadas con ejemplos reales en
   relato debe tener entre 10 y 5000 caracteres; `tipo_cliente` es `persona`
   o `empresa`) y devuelve materia, urgencia, resumen, orientación y fuentes.
 - `GET /casos/{caso_id}`: estado de un caso ya registrado, con el formato
-  `CASO-0000`.
+  `CASO-0000` (cuatro dígitos; no existe CASO-0000: el primer caso
+  es CASO-0001).
 
 ## Obtener el proyecto
 
@@ -29,7 +30,7 @@ cd proyecto_ia
 ```
 
 Todos los comandos de este documento se ejecutan desde esa carpeta, la
-raíz del repositorio.
+raíz del repositorio. El repositorio es público y la rama es `main`.
 
 ## Requisitos
 
@@ -94,6 +95,10 @@ El servicio solo lee variables de entorno del sistema y
 no carga `.env` por sí mismo: lo carga Docker Compose. Sin Docker, define
 las variables en la terminal (por ejemplo `export ENTORNO=desarrollo`) o
 déjalas sin definir, porque todas tienen un valor por defecto.
+
+Sin Docker, el registro se crea en la carpeta actual: necesitas
+permiso de escritura ahí, o apunta `REGISTRO_CASOS` a otra ruta. La
+interfaz web solo se levanta con Docker Compose.
 
 ## Cómo arrancar
 
