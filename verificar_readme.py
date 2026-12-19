@@ -188,10 +188,12 @@ def pruebas_ejecutan(texto):
     if "python -m pytest -q" not in texto:
         return False, "el README no dice como ejecutar las pruebas"
     r = subprocess.run(
-        [sys.executable, "-m", "pytest", "-q", "-x"],
+        [sys.executable, "-m", "pytest", "-q", "-x", "-rf"],
         capture_output=True, text=True,
     )
-    ultima = r.stdout.strip().splitlines()[-1] if r.stdout else ""
+    lineas = r.stdout.strip().splitlines() if r.stdout else []
+    falladas = [l for l in lineas if l.startswith("FAILED")]
+    ultima = " | ".join(falladas + lineas[-1:])
     if r.returncode != 0:
         return False, f"pytest termina con {r.returncode}: {ultima}"
     return True, "el comando de pruebas del README termina bien"
