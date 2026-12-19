@@ -59,6 +59,10 @@ entorno existe el comando `python`; fuera de él, en Ubuntu, solo existe
 necesita el servicio y `requirements-dev.txt` lo incluye y agrega lo de
 las pruebas.
 
+`httpx2` es el cliente HTTP de las pruebas y de los ejemplos en Python de
+`docs/api.md`; así se llama el paquete, no es una errata de httpx.
+Se instala con `requirements-dev.txt`.
+
 ## Configuración
 
 1. Copia el archivo de ejemplo. En macOS o Linux: `cp .env.example .env`.
@@ -80,9 +84,16 @@ ENTORNO=desarrollo
   `desarrollo`.
 - `GEMINI_MODEL` (configuración): nombre del modelo de Gemini que usará
   el triage real. Es opcional y el motor simulado actual no la usa.
+  El valor nombre_del_modelo de .env.example es un marcador: no se valida.
 - `REGISTRO_CASOS` (configuración): archivo donde se registran los casos.
   La imagen lo fija en `/datos/registro_casos.jsonl`; fuera de Docker, si
   falta, vale `registro_casos.jsonl` en la carpeta actual (no se sube a git).
+  Esta variable no está en .env.example a propósito: la imagen ya la fija.
+
+El servicio solo lee variables de entorno del sistema y
+no carga `.env` por sí mismo: lo carga Docker Compose. Sin Docker, define
+las variables en la terminal (por ejemplo `export ENTORNO=desarrollo`) o
+déjalas sin definir, porque todas tienen un valor por defecto.
 
 ## Cómo arrancar
 
@@ -130,7 +141,8 @@ python -m uvicorn servicio.main:app --port 8000
    casos de `casos.py`, prueba el formulario y la apaga. Debe terminar con
    "7 de 7 comprobaciones cumplidas". Otros verificadores:
    `python verificar_dockerfile.py` (7 de 7 reglas),
-   `python buscar_secretos.py lex-innova/api:0.2` (5 de 5) y
+   `python buscar_secretos.py lex-innova/api:0.2` (5 de 5; esa imagen
+   la construye `docker compose up -d --build`, así que ejecútalo antes) y
    `python verificar_entrega.py` (7 de 7). De las entregas siguientes:
    `python verificar_matriz.py`, `python verificar_riesgos.py`,
    `python verificar_mitigaciones.py` (ataques, alucinaciones y fugas)
@@ -165,6 +177,9 @@ docker compose down
 
 Elimina los contenedores y la red del proyecto. Para comprobar que no quedó
 nada, `docker ps -a` no debe listar contenedores `lex-innova-...`.
+
+No hay volumen: el registro de casos está dentro del contenedor y se borra
+al detenerlo. Los identificadores vuelven a empezar en CASO-0001.
 
 ## Decisiones técnicas
 

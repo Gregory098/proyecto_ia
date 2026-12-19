@@ -137,7 +137,10 @@ def datos_extra(metodo, ruta):
         lineas += [f"| `{n}` | {t} |" for n, t in VALORES_CASO.items()]
         lineas += ["", "**Notas**", "",
                    "- El identificador es correlativo (CASO-0001, CASO-0002...) "
-                   "y el formato admite hasta CASO-9999.",
+                   "y el formato admite hasta CASO-9999. Pasado ese numero el "
+                   "siguiente seria CASO-10000, que la consulta rechaza por "
+                   "tener cinco digitos; el proyecto trabaja con datos "
+                   "ficticios y no lo ha ampliado.",
                    "- El servicio no limita la tasa de peticiones; el registro "
                    "de casos usa un candado para no repetir identificadores.",
                    "- El 503 esta reservado para cuando el modelo real no "
@@ -145,6 +148,13 @@ def datos_extra(metodo, ruta):
                    "aparece, el cliente puede reintentar pasados unos minutos. "
                    "El 502 lo da la interfaz web cuando no alcanza a la API.", ""]
         return lineas
+    if ruta.startswith("/casos/") and metodo == "get":
+        return ["**Valores de la respuesta**", "",
+                "| Campo | Valores |", "|-------|---------|",
+                "| `fecha` | Fecha y hora UTC del registro, en formato ISO 8601 "
+                "con segundos, por ejemplo 2026-12-19T17:00:00+00:00. |",
+                "| (resto) | Solo metadatos: no trae el relato ni el resumen, "
+                "porque el registro no los guarda. |", ""]
     return []
 
 
