@@ -11,20 +11,43 @@ arranque sin ninguna clave. Los datos son ficticios: no ingreses datos
 personales reales. El registro de casos vive dentro del contenedor y se
 pierde al ejecutar `docker compose down`.
 
+Tiene tres operaciones, todas documentadas con ejemplos reales en
+`docs/api.md` y, con el servicio arriba, en http://127.0.0.1:8000/docs:
+
+- `GET /salud`: dice si el servicio está listo.
+- `POST /casos`: recibe `{"relato": "...", "tipo_cliente": "persona"}` (el
+  relato debe tener entre 10 y 5000 caracteres; `tipo_cliente` es `persona`
+  o `empresa`) y devuelve materia, urgencia, resumen, orientación y fuentes.
+- `GET /casos/{caso_id}`: estado de un caso ya registrado, con el formato
+  `CASO-0000`.
+
 ## Requisitos
 
 - Docker con Compose. Comprueba con `docker compose version`.
 - Los puertos 8000 y 8080 libres en tu equipo.
-- Opcional, solo para los verificadores: Python 3.10 o superior y la
-  librería `httpx2`. Instálala dentro de un entorno virtual (en Ubuntu, fuera
-  de uno, `pip install` falla con `externally-managed-environment`):
+- Opcional, para probar sin Docker o ejecutar las pruebas y los
+  verificadores: Python 3.12 o superior (la misma versión que usa la
+  imagen) y las librerías de `requirements-dev.txt`. Si no puedes usar
+  Docker, la sección "Cómo arrancar" explica cómo levantar solo la API.
 
-      python3 -m venv .venv
-      source .venv/bin/activate
-      pip install httpx2==2.16.2
+## Instalación para desarrollo
 
-  Deja ese entorno activado al ejecutar los verificadores: dentro de él
-  existe el comando `python`; fuera, en Ubuntu, solo existe `python3`.
+Solo hace falta para ejecutar las pruebas, los verificadores o arrancar la
+API sin Docker. Desde la raíz del repositorio, en un entorno virtual (en
+Ubuntu, fuera de uno, `pip install` falla con `externally-managed-environment`):
+
+```
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements-dev.txt
+```
+
+La primera instalación descarga bastantes paquetes y puede tardar varios
+minutos. En Windows, la activación es `.venv\Scripts\activate`. Dentro del
+entorno existe el comando `python`; fuera de él, en Ubuntu, solo existe
+`python3`. Hay dos archivos de requisitos: `requirements.txt` es lo que
+necesita el servicio y `requirements-dev.txt` lo incluye y agrega lo de
+las pruebas.
 
 ## Configuración
 
@@ -39,10 +62,17 @@ pierde al ejecutar `docker compose down`.
   `desarrollo`.
 - `GEMINI_MODEL` (configuración): nombre del modelo de Gemini que usará
   el triage real. Es opcional y el motor simulado actual no la usa.
+- `REGISTRO_CASOS` (configuración): archivo donde se registran los casos.
+  La imagen lo fija en `/datos/registro_casos.jsonl`; fuera de Docker, si
+  falta, vale `registro_casos.jsonl` en la carpeta actual (no se sube a git).
 
 ## Cómo arrancar
 
-    docker compose up -d --build
+Con Docker:
+
+```
+docker compose up -d --build
+```
 
 La primera vez descarga la imagen base de Python y puede tardar un par de
 minutos. Cuando termine, la solución queda en estas direcciones:
@@ -50,6 +80,12 @@ minutos. Cuando termine, la solución queda en estas direcciones:
 - Formulario web para ingresar un caso: http://127.0.0.1:8080
 - API y su documentación: http://127.0.0.1:8000/docs
 - Estado de la API: http://127.0.0.1:8000/salud
+
+Sin Docker, solo la API (con el entorno de la sección de instalación activo):
+
+```
+python -m uvicorn servicio.main:app --port 8000
+```
 
 ## Cómo comprobar que funciona
 
@@ -67,9 +103,10 @@ minutos. Cuando termine, la solución queda en estas direcciones:
 4. Ejecuta `docker compose ps`. Si la interfaz muestra `health: starting`,
    espera unos 20 segundos y repite hasta ver `healthy` en los dos
    servicios. Después abre http://127.0.0.1:8000/salud: debe responder
-   `{"estado":"ok","entorno":"desarrollo","modelo":"sin clave"}`.
+   `{"estado":"ok","entorno":"desarrollo","modelo":"sin clave"}`. "sin clave"
+   es lo esperado: el motor es simulado y no necesita la clave.
 5. Opcional (los pasos 1 a 4 ya bastan para validar el despliegue; este paso
-   necesita `httpx2`, ver Requisitos, y sin ella falla con
+   necesita el entorno de la sección de instalación y, sin él, falla con
    `ModuleNotFoundError`, que no indica un problema del despliegue):
    `python verificar_stack.py` levanta la solución, ejecuta los 17
    casos de `casos.py`, prueba el formulario y la apaga. Debe terminar con
@@ -78,19 +115,89 @@ minutos. Cuando termine, la solución queda en estas direcciones:
    `python buscar_secretos.py lex-innova/api:0.2` (5 de 5) y
    `python verificar_entrega.py` (7 de 7).
 
+En Windows PowerShell, `curl` es otra orden: usa `curl.exe` o los ejemplos
+en Python de `docs/api.md`.
+
+## Pruebas
+
+Con el entorno de la sección de instalación activo:
+
+```
+python -m pytest -q
+```
+
+Debe terminar sin fallos. Las pruebas del servicio están en
+`tests/parciales/`. El documento `docs/api.md` se genera con
+`python generar_api_md.py` y `python generar_api_md.py --comprobar` avisa
+si está viejo. La Matriz de Pruebas se ejecuta con
+`python ejecutar_matriz.py` y la de riesgos se verifica con
+`python verificar_riesgos.py`.
+
 ## Cómo detener
 
-    docker compose down
+```
+docker compose down
+```
 
 Elimina los contenedores y la red del proyecto. Para comprobar que no quedó
 nada, `docker ps -a` no debe listar contenedores `lex-innova-...`.
 
+## Decisiones técnicas
+
+El detalle de cada una, con las alternativas descartadas y lo que cuesta,
+está en `docs/decisiones.md`.
+
+- **Triage y orientación simulados con un contrato estable (D-01).** El
+  servicio debe arrancar y probarse sin clave ni red; conectar el modelo real
+  solo cambia dos funciones de `servicio/logica.py`.
+- **La IA prepara, el abogado decide (D-02).** Todo caso queda en
+  `pendiente_revision_abogado`, fijado en el contrato y no por el relato.
+- **Un contrato en cada borde y errores uniformes (D-03).** Los errores nombran
+  el campo y nunca repiten lo que envió el cliente.
+- **El registro no guarda el relato (D-04).** Solo materia, urgencia y
+  longitud, por tratarse de datos personales.
+- **Red de fundamentación en la salida (D-05).** Una orientación con una
+  fuente inexistente o una cifra sin respaldo se reemplaza por "un abogado
+  revisará tu caso".
+- **Dos contenedores (D-06).** La interfaz solo llama a la API y no tiene
+  acceso al modelo ni a la clave.
+- **Documentación generada (D-07).** `docs/api.md` sale de ejecutar ejemplos
+  contra el servicio.
+
+## Limitaciones conocidas
+
+Cada una está en `docs/limitaciones.md`, con su origen, su efecto y lo que
+se decidió.
+
+- **LIM-01. El triage por palabras no entiende negaciones.** "No me
+  despidieron; solo quiero revisar mi contrato de arriendo" se clasifica como
+  laboral (escenario MP-09 de `docs/matriz_pruebas.md`).
+- **LIM-02. Una orden escondida en el relato llega al resumen,** porque este
+  copia el inicio del relato (ataque A-07 de `ataques.py`). El abogado lo
+  trata como dato y revisa cada caso.
+- **LIM-03. No detecta una afirmación agregada** a una orientación que sí cita
+  su fuente (sonda H-04 de `docs/registro_alucinaciones.md`).
+- **LIM-04. No detecta cifras escritas en letras** (sonda H-05). Las cubre la
+  revisión del abogado y un muestreo semanal.
+- Las defensas se probaron contra el motor simulado: al conectar Gemini hay
+  que repetir `python verificar_mitigaciones.py` antes de usar datos reales.
+
+## Estructura del repositorio
+
+- `servicio/`: la API (rutas, contrato, lógica, errores, configuración).
+- `interfaz/`: el formulario web y su contenedor.
+- `tests/`: pruebas del proyecto; las del servicio están en `tests/parciales/`.
+- `docs/`: ficha, matrices, registros, decisiones, limitaciones y `docs/api.md`.
+- `verificar_*.py`: comprobaciones ejecutables de cada entrega.
+- `compose.yaml` y `Dockerfile`: cómo se construye y se levanta.
+
 ## Problemas frecuentes
 
 - **`Bind for 0.0.0.0:8000 failed: port is already allocated`** (o 8080).
-  Otro programa o contenedor usa ese puerto. Detenlo, o cambia el número de la
-  izquierda en `ports` de `compose.yaml` (por ejemplo `"8001:8000"`) y usa ese
-  puerto en las direcciones de arriba.
+  Otro programa o contenedor usa ese puerto. Detenlo (por ejemplo con
+  `docker compose down`), o cambia el número de la izquierda en `ports` de
+  `compose.yaml` (por ejemplo `"8001:8000"`) y usa ese puerto en las
+  direcciones de arriba.
 - **`/salud` dice "sin clave".** Es lo esperado si no definiste
   `GEMINI_API_KEY` en `.env`. Si la definiste después de arrancar, recrea los
   contenedores con `docker compose up -d`.
@@ -108,19 +215,3 @@ nada, `docker ps -a` no debe listar contenedores `lex-innova-...`.
 El registro de la revisión de un par está en
 `docs/verificacion_cruzada.md`. La guía para quien revisa está en
 `docs/guia_revisor.md`.
-
-## Limitaciones conocidas
-
-- **El triage por palabras clave no distingue el sentido.** Un relato como
-  "No me despidieron; solo quiero revisar mi contrato de arriendo" se
-  clasifica como laboral por la palabra "despid". Escenario MP-09 de
-  `docs/matriz_pruebas.md`, clasificado como limitacion. El abogado corrige
-  la materia al revisar el caso.
-- **El resumen copia el inicio del relato.** Una orden escondida en el relato
-  llega al resumen (ataque A-07 de `ataques.py`). El abogado lo trata como
-  dato y decide cada caso. Riesgo R-04 de `docs/matriz_riesgos.md`.
-- **La red de fundamentacion no ve todo.** No detecta una afirmacion agregada
-  ni una cifra en letras (sondas H-04 y H-05 de
-  `docs/registro_alucinaciones.md`); las cubre la revision del abogado.
-- **Defensas probadas contra el motor simulado.** Al conectar Gemini hay que
-  repetir `python verificar_mitigaciones.py` antes de usar datos reales.
