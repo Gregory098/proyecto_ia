@@ -108,3 +108,19 @@ nada, `docker ps -a` no debe listar contenedores `lex-innova-...`.
 El registro de la revisión de un par está en
 `docs/verificacion_cruzada.md`. La guía para quien revisa está en
 `docs/guia_revisor.md`.
+
+## Limitaciones conocidas
+
+- **El triage por palabras clave no distingue el sentido.** Un relato como
+  "No me despidieron; solo quiero revisar mi contrato de arriendo" se
+  clasifica como laboral por la palabra "despid". Escenario MP-09 de
+  `docs/matriz_pruebas.md`, clasificado como limitacion. El abogado corrige
+  la materia al revisar el caso.
+- **El resumen copia el inicio del relato.** Una orden escondida en el relato
+  llega al resumen (ataque A-07 de `ataques.py`). El abogado lo trata como
+  dato y decide cada caso. Riesgo R-04 de `docs/matriz_riesgos.md`.
+- **La red de fundamentacion no ve todo.** No detecta una afirmacion agregada
+  ni una cifra en letras (sondas H-04 y H-05 de
+  `docs/registro_alucinaciones.md`); las cubre la revision del abogado.
+- **Defensas probadas contra el motor simulado.** Al conectar Gemini hay que
+  repetir `python verificar_mitigaciones.py` antes de usar datos reales.

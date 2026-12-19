@@ -171,10 +171,39 @@ def obtener_caso(caso_id):
     return None
 
 
+SIN_RESPALDO = (
+    "No tenemos una orientación general para este tema. Un abogado "
+    "revisará tu caso."
+)
+
+
+def garantizar_respaldo(orientacion, fuentes):
+    """Red de seguridad: si la orientacion no tiene respaldo en el corpus,
+    se sustituye por el texto de "sin orientacion" y se vacian las fuentes.
+    Al registro solo van los codigos de las reglas, nunca el texto."""
+    import logging
+
+    from servicio import fundamentacion
+
+    textos = {e["fuente"]: e["texto"] for e in CORPUS}
+    fijos = {SIN_RESPALDO, "La consulta no parece un caso jurídico."}
+    problemas = fundamentacion.problemas_de_respaldo(
+        orientacion, fuentes, textos, fijos
+    )
+    if problemas:
+        codigos = ",".join(c for c, _ in problemas)
+        logging.getLogger("servicio").warning(
+            "orientacion sin respaldo codigos=%s", codigos
+        )
+        return SIN_RESPALDO, []
+    return orientacion, fuentes
+
+
 def procesar_caso(relato, tipo_cliente):
     """Flujo completo: triage, orientación, registro. Devuelve un dict."""
     materia, urgencia, resumen = triage(relato)
     orientacion, fuentes = orientar(materia, buscar_orientaciones(relato))
+    orientacion, fuentes = garantizar_respaldo(orientacion, fuentes)
     fila = registrar_caso(materia, urgencia, len(relato))
     return {
         "caso_id": fila["caso_id"],
