@@ -5,8 +5,8 @@
 
 | Campo | Valor |
 |---|---|
-| Fecha (UTC) | 2026-12-19 01:33:26 |
-| Commit del código | 7141e41 (sin cambios) |
+| Fecha (UTC) | 2026-12-20 04:41:23 |
+| Commit del código | fa3ff19 (sin cambios) |
 | Python | 3.12.3 |
 | Imágenes | lex-innova/api:0.2 (healthy), lex-innova/interfaz:0.1 (healthy) |
 
@@ -23,7 +23,7 @@
 ## Resultados
 
 - Escenarios: 17 de 17 cumplidos (por la interfaz).
-- Pruebas automáticas: 356 pasan, 0 fallan.
+- Pruebas automáticas: 449 pasan, 0 fallan.
 - Ajustes: 3 iteraciones, 3 conservadas (ver docs/bitacora_ajustes.md).
 
 | Escenario | Categoría | Resultado |
