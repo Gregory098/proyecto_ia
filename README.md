@@ -174,6 +174,17 @@ si está viejo. La Matriz de Pruebas se ejecuta con
 `python ejecutar_matriz.py` y la de riesgos se verifica con
 `python verificar_riesgos.py`.
 
+Para la defensa del Gate 3:
+
+- `python medir_guion.py` comprueba que el guion de
+  `docs/defensa.md` sea verificable y quepa en ocho minutos.
+- `python ensayo_demo.py` ensaya los siete pasos de la demostración
+  y necesita el puerto 8000 libre; con `--respaldo` guarda
+  `docs/demo_respaldo.md`, y con `--comprobar` avisa si está viejo.
+- `python verificar_gate3.py` calcula el puntaje con la evidencia
+  del proyecto; con `--con-docker --escribir` escribe
+  `docs/gate3.md`.
+
 ## Cómo detener
 
 ```
@@ -234,6 +245,8 @@ se decidió.
 - `docs/`: ficha, matrices, registros, decisiones, limitaciones y `docs/api.md`.
   Son registros de apoyo: no hacen falta para ejecutar el servicio.
 - `verificar_*.py`: comprobaciones ejecutables de cada entrega.
+- `medir_guion.py`, `ensayo_demo.py`, `rubrica_gate3.py` y
+  `verificar_gate3.py`: la defensa y el cálculo del puntaje.
 - `compose.yaml` y `Dockerfile`: cómo se construye y se levanta.
   No hay variantes de Compose ni perfiles: hay un solo `compose.yaml`.
 
