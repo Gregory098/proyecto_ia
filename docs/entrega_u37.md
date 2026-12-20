@@ -28,6 +28,12 @@ deja el caso pendiente de revisión del abogado. La IA prepara, el abogado decid
 - Guion de la defensa medido: `python medir_guion.py` (9 de 9).
 - Decisiones de arquitectura: `docs/decisiones.md` (D-01 a D-07).
 
+## Video explicativo
+
+Video de 2 minutos, sin voz y con subtítulos: https://drive.google.com/file/d/1sw48KRljYMlMMrDoS68BV9wtYX0U0CwH/view?usp=drive_link
+
+Es un complemento: la evidencia del Gate está en el repositorio.
+
 ## Lo que no hace, declarado
 
 - El triage es simulado (reglas por palabras clave) y el corpus tiene seis documentos ficticios.
